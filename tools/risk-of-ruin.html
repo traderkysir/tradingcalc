@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3481664153679424" crossorigin="anonymous"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Risk of Ruin Calculator — TradingCalc</title>
+<meta name="description" content="Probability of blowing your account given your trading statistics.">
+<link rel="canonical" href="https://tradingcalc.com/tools/risk-of-ruin.html">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <a href="../index.html" class="logo">📈 Trading<span>Calc</span></a>
+    <nav><a href="../index.html">Home</a><a href="../about.html">About</a><a href="../privacy.html">Privacy</a></nav>
+  </div>
+</header>
+<div class="breadcrumb">
+  <div class="breadcrumb-inner">
+    <a href="../index.html">Home</a><span>›</span>Risk Management<span>›</span>Risk of Ruin Calculator
+  </div>
+</div>
+<div class="calc-layout">
+<div>
+<div class="disclaimer">⚠️ For educational purposes only. Not financial advice. Always use proper risk management.</div>
+<div class="calc-card"><h1>Risk of Ruin Calculator</h1>
+<p class="subtitle">Know the probability of account ruin before it happens.</p>
+<div class="form-row"><label>Win Rate (%)</label><input type="number" id="ror_wr" step="0.1" placeholder="e.g. 50"></div>
+<div class="form-row"><label>Risk per Trade (% of account)</label><input type="number" id="ror_risk" step="0.1" placeholder="e.g. 2"></div>
+<div class="form-row"><label>Payoff Ratio (Avg Win ÷ Avg Loss)</label><input type="number" id="ror_payoff" step="0.01" placeholder="e.g. 1.5"></div>
+<div class="form-row"><label>Ruin Level (% account loss)</label><input type="number" id="ror_ruin" value="50" placeholder="50"></div>
+<button class="calc-btn" onclick="calcROR()">Calculate Risk of Ruin</button>
+<div class="result-box" id="result">
+<div class="result-label">Probability of Ruin</div>
+<div class="result-main" id="ror_main">—</div>
+<div class="result-grid">
+<div class="result-item"><div class="val" id="ror_ev">—</div><div class="lbl">Expected Value / trade</div></div>
+<div class="result-item"><div class="val" id="ror_edge">—</div><div class="lbl">Edge per trade</div></div>
+</div>
+<div class="result-sub" id="ror_note"></div>
+</div>
+<script>
+function calcROR(){
+var wr=getNum('ror_wr')/100,risk=getNum('ror_risk')/100,payoff=getNum('ror_payoff'),ruin=getNum('ror_ruin')/100;
+if(isNaN(wr)||isNaN(risk)||isNaN(payoff))return alert('Please fill in all fields.');
+var loss=1-wr;
+var ev=wr*payoff-loss;
+var edge=ev;
+var ror;
+if(edge<=0){ror=100;}
+else{var a=loss/(wr*payoff);var n=Math.log(ruin)/Math.log(a);ror=Math.min(100,Math.pow(a,1/risk)*100);}
+if(isNaN(ror)||!isFinite(ror))ror=edge<=0?100:0.01;
+document.getElementById('ror_main').textContent=ror<0.01?'<0.01%':ror.toFixed(2)+'%';
+document.getElementById('ror_ev').textContent=(ev>=0?'+':'')+ev.toFixed(4);
+document.getElementById('ror_edge').textContent=(edge>=0?'+':'')+((edge)*100).toFixed(2)+'%';
+var note=ror<1?'Low risk of ruin. Your edge and position sizing are sound.':ror<10?'Moderate. Consider reducing position size.':ror<30?'High. Reduce risk per trade significantly.':'Extreme risk of ruin. Do not trade these parameters.';
+document.getElementById('ror_note').textContent=note;
+showResult('result');
+}
+</script></div>
+<div class="info-box" style="margin-top:20px"><h2>Understanding Risk of Ruin</h2><p>Risk of ruin is the probability of losing a defined percentage of your account given your trading parameters. Even with a positive edge, reckless position sizing can make ruin near-certain.</p><p>The two fastest ways to reduce risk of ruin: (1) lower your risk per trade, and (2) improve your win rate or payoff ratio. Targeting below 5% risk of ruin is a reasonable threshold for funded account trading.</p></div>
+</div>
+<div class="sidebar">
+<div class="sidebar-card"><h3>Related Tools</h3><ul class="sidebar-links"><li><a href="position-size.html"><span class="dot"></span>Position Size</a></li><li><a href="risk-reward.html"><span class="dot"></span>Risk/Reward</a></li><li><a href="kelly-criterion.html"><span class="dot"></span>Kelly Criterion</a></li><li><a href="risk-of-ruin.html"><span class="dot"></span>Risk of Ruin</a></li><li><a href="drawdown.html"><span class="dot"></span>Drawdown</a></li><li><a href="atr-stop.html"><span class="dot"></span>ATR Stop</a></li></ul></div>
+<div class="sidebar-card" style="background:var(--gold-faint);border-color:var(--gold-pale)">
+<h3 style="color:var(--gold)">◆ Note</h3>
+<p style="font-size:0.85rem;color:var(--dark3);line-height:1.55">All calculations run locally in your browser. No data is sent to our servers.</p>
+</div></div>
+</div>
+<footer>
+  <div class="footer-inner">
+    <div class="footer-bottom" style="border-top:none;padding-top:0">
+      <span>© 2025 TradingCalc.com — Educational use only. Not financial advice.</span>
+      <div><a href="../privacy.html">Privacy</a>&nbsp;&nbsp;<a href="../about.html">About</a></div>
+    </div>
+  </div>
+</footer>
+<script src="../js/common.js"></script>
+</body></html>

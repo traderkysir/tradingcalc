@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3481664153679424" crossorigin="anonymous"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Futures Contract Value Calculator — TradingCalc</title>
+<meta name="description" content="Notional value and tick P&L for ES, NQ, CL, GC and more.">
+<link rel="canonical" href="https://tradingcalc.com/tools/futures-value.html">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <a href="../index.html" class="logo">📈 Trading<span>Calc</span></a>
+    <nav><a href="../index.html">Home</a><a href="../about.html">About</a><a href="../privacy.html">Privacy</a></nav>
+  </div>
+</header>
+<div class="breadcrumb">
+  <div class="breadcrumb-inner">
+    <a href="../index.html">Home</a><span>›</span>P&L & Trade Math<span>›</span>Futures Contract Value Calculator
+  </div>
+</div>
+<div class="calc-layout">
+<div>
+<div class="disclaimer">⚠️ For educational purposes only. Not financial advice. Always use proper risk management.</div>
+<div class="calc-card"><h1>Futures Contract Value Calculator</h1>
+<p class="subtitle">Notional value, tick value, and point P&L for major futures contracts.</p>
+<div class="form-row"><label>Contract</label>
+<select id="fv_contract" onchange="fvLoad()">
+<option value="ES">ES — S&P 500 E-mini ($50/pt)</option>
+<option value="NQ">NQ — Nasdaq E-mini ($20/pt)</option>
+<option value="MES">MES — Micro S&P 500 ($5/pt)</option>
+<option value="MNQ">MNQ — Micro Nasdaq ($2/pt)</option>
+<option value="CL">CL — Crude Oil (1,000 bbl)</option>
+<option value="GC">GC — Gold (100 oz)</option>
+<option value="ZB">ZB — 30-Year Treasury Bond</option>
+<option value="custom">Custom</option>
+</select>
+</div>
+<div class="form-row"><label>Current Price</label><input type="number" id="fv_price" step="0.01" placeholder="e.g. 5250.00"></div>
+<div class="form-row"><label>Number of Contracts</label><input type="number" id="fv_contracts" value="1" placeholder="1"></div>
+<div id="fv_custom_row" class="form-row hidden"><label>Point Value ($)</label><input type="number" id="fv_custom_pv" placeholder="e.g. 50"></div>
+<button class="calc-btn" onclick="calcFV()">Calculate Value</button>
+<div class="result-box" id="result">
+<div class="result-label">Notional Value</div>
+<div class="result-main" id="fv_main">—</div>
+<div class="result-grid">
+<div class="result-item"><div class="val" id="fv_tick">—</div><div class="lbl">$ per Tick</div></div>
+<div class="result-item"><div class="val" id="fv_point">—</div><div class="lbl">$ per Point</div></div>
+<div class="result-item"><div class="val" id="fv_10pt">—</div><div class="lbl">10-pt P&L</div></div>
+<div class="result-item"><div class="val" id="fv_margin">—</div><div class="lbl">Approx Margin</div></div>
+</div></div>
+<script>
+var fvData={ES:{pv:50,tick:0.25,margin:12000},NQ:{pv:20,tick:0.25,margin:16000},MES:{pv:5,tick:0.25,margin:1200},MNQ:{pv:2,tick:0.25,margin:1600},CL:{pv:1000,tick:0.01,margin:5000},GC:{pv:100,tick:0.10,margin:8000},ZB:{pv:1000,tick:0.03125,margin:3000},custom:{pv:0,tick:1,margin:0}};
+document.getElementById('fv_contract').addEventListener('change',fvLoad);
+function fvLoad(){
+var c=getSel('fv_contract');
+document.getElementById('fv_custom_row').classList.toggle('hidden',c!=='custom');
+}
+function calcFV(){
+var c=getSel('fv_contract'),price=getNum('fv_price'),contracts=getNum('fv_contracts')||1;
+var pv=c==='custom'?getNum('fv_custom_pv'):(fvData[c]||{pv:50}).pv;
+var tick=(fvData[c]||{tick:0.25}).tick;
+var margin=(fvData[c]||{margin:0}).margin;
+if(isNaN(price)||isNaN(pv))return alert('Please enter price and point value.');
+var notional=price*pv*contracts;
+var tickVal=tick*pv*contracts;
+var ptVal=pv*contracts;
+document.getElementById('fv_main').textContent=fmtCurrency(notional);
+document.getElementById('fv_tick').textContent=fmtCurrency(tickVal);
+document.getElementById('fv_point').textContent=fmtCurrency(ptVal);
+document.getElementById('fv_10pt').textContent=fmtCurrency(ptVal*10);
+document.getElementById('fv_margin').textContent=margin>0?fmtCurrency(margin*contracts)+' (approx)':'N/A';
+showResult('result');
+}
+</script></div>
+<div class="info-box" style="margin-top:20px"><h2>Futures Contract Specs</h2><p>Each futures contract has a fixed point value that multiplies price moves. The ES (S&P E-mini) has a $50 point value — a 10-point move on 1 contract = $500 P&L. The MES is the micro version at $5/point, ideal for smaller accounts.</p><p>Always confirm current margin requirements with your broker — intraday (day trading) margins are typically 25–50% of overnight margins and vary by broker.</p></div>
+</div>
+<div class="sidebar">
+<div class="sidebar-card"><h3>Related Tools</h3><ul class="sidebar-links"><li><a href="profit-loss.html"><span class="dot"></span>Profit/Loss</a></li><li><a href="break-even.html"><span class="dot"></span>Break-Even</a></li><li><a href="average-down.html"><span class="dot"></span>Average Down</a></li><li><a href="trading-fees.html"><span class="dot"></span>Trading Fees</a></li><li><a href="pip-value.html"><span class="dot"></span>Pip Value</a></li><li><a href="futures-value.html"><span class="dot"></span>Futures Value</a></li></ul></div>
+<div class="sidebar-card" style="background:var(--gold-faint);border-color:var(--gold-pale)">
+<h3 style="color:var(--gold)">◆ Note</h3>
+<p style="font-size:0.85rem;color:var(--dark3);line-height:1.55">All calculations run locally in your browser. No data is sent to our servers.</p>
+</div></div>
+</div>
+<footer>
+  <div class="footer-inner">
+    <div class="footer-bottom" style="border-top:none;padding-top:0">
+      <span>© 2025 TradingCalc.com — Educational use only. Not financial advice.</span>
+      <div><a href="../privacy.html">Privacy</a>&nbsp;&nbsp;<a href="../about.html">About</a></div>
+    </div>
+  </div>
+</footer>
+<script src="../js/common.js"></script>
+</body></html>

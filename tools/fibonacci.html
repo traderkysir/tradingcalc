@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3481664153679424" crossorigin="anonymous"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fibonacci Retracement Calculator — TradingCalc</title>
+<meta name="description" content="Key Fibonacci levels from any swing high and low.">
+<link rel="canonical" href="https://tradingcalc.com/tools/fibonacci.html">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <a href="../index.html" class="logo">📈 Trading<span>Calc</span></a>
+    <nav><a href="../index.html">Home</a><a href="../about.html">About</a><a href="../privacy.html">Privacy</a></nav>
+  </div>
+</header>
+<div class="breadcrumb">
+  <div class="breadcrumb-inner">
+    <a href="../index.html">Home</a><span>›</span>Investing<span>›</span>Fibonacci Retracement Calculator
+  </div>
+</div>
+<div class="calc-layout">
+<div>
+<div class="disclaimer">⚠️ For educational purposes only. Not financial advice. Always use proper risk management.</div>
+<div class="calc-card"><h1>Fibonacci Retracement Calculator</h1>
+<p class="subtitle">Retracement and extension levels from any price swing.</p>
+<div class="toggle-row">
+<button class="toggle-btn active" onclick="setFibDir('up',this)">Uptrend (High → retracement)</button>
+<button class="toggle-btn" onclick="setFibDir('down',this)">Downtrend (Low → retracement)</button>
+</div>
+<div class="form-row"><label>Swing Low ($)</label><input type="number" id="fib_low" step="0.01" placeholder="e.g. 4800.00"></div>
+<div class="form-row"><label>Swing High ($)</label><input type="number" id="fib_high" step="0.01" placeholder="e.g. 5300.00"></div>
+<button class="calc-btn" onclick="calcFIB()">Calculate Levels</button>
+<div class="result-box" id="result">
+<div class="result-label">Fibonacci Levels</div>
+<div id="fib_table"></div>
+</div>
+<script>
+var fibDir='up';
+function setFibDir(d,btn){fibDir=d;}
+var fibLevels=[[0,'0%'],[0.236,'23.6%'],[0.382,'38.2%'],[0.500,'50.0%'],[0.618,'61.8%'],[0.786,'78.6%'],[1.000,'100%']];
+var extLevels=[[1.272,'127.2% Ext'],[1.414,'141.4% Ext'],[1.618,'161.8% Ext'],[2.000,'200% Ext']];
+function calcFIB(){
+var low=getNum('fib_low'),high=getNum('fib_high');
+if(isNaN(low)||isNaN(high)||high<=low)return alert('Please enter a valid swing low and high.');
+var diff=high-low;
+var rows='<table class="data-table"><tr><th>Level</th><th>Price</th></tr>';
+fibLevels.forEach(function(l){
+var price=fibDir==='up'?high-diff*l[0]:low+diff*l[0];
+rows+='<tr><td class="td-label">'+l[1]+'</td><td>'+price.toFixed(2)+'</td></tr>';
+});
+rows+='<tr><td colspan="2" style="padding:4px 12px;font-size:0.78rem;color:var(--muted);background:var(--gold-faint)">Extension Levels</td></tr>';
+extLevels.forEach(function(l){
+var price=fibDir==='up'?low+diff*l[0]:high-diff*l[0];
+rows+='<tr><td class="td-label">'+l[1]+'</td><td>'+price.toFixed(2)+'</td></tr>';
+});
+rows+='</table>';
+document.getElementById('fib_table').innerHTML=rows;
+showResult('result');
+}
+</script></div>
+<div class="info-box" style="margin-top:20px"><h2>Using Fibonacci in Trading</h2><p>Fibonacci retracement levels (23.6%, 38.2%, 50%, 61.8%, 78.6%) are commonly used to identify potential support and resistance zones after a price swing. The 61.8% level (the "golden ratio") is watched most closely by traders.</p><p>Fibonacci levels work best when they confluence with other technical factors: prior support/resistance, moving averages, volume nodes, or round numbers. Alone, they are low-probability. In confluence, they can be high-probability entry points.</p></div>
+</div>
+<div class="sidebar">
+<div class="sidebar-card"><h3>Related Tools</h3><ul class="sidebar-links"><li><a href="compound-interest.html"><span class="dot"></span>Compound Interest</a></li><li><a href="stock-return.html"><span class="dot"></span>Stock Return</a></li><li><a href="dca.html"><span class="dot"></span>DCA</a></li><li><a href="dividend-yield.html"><span class="dot"></span>Dividend Yield</a></li><li><a href="margin-calculator.html"><span class="dot"></span>Margin</a></li><li><a href="leverage.html"><span class="dot"></span>Leverage</a></li><li><a href="fibonacci.html"><span class="dot"></span>Fibonacci</a></li><li><a href="portfolio-allocation.html"><span class="dot"></span>Portfolio Alloc</a></li></ul></div>
+<div class="sidebar-card" style="background:var(--gold-faint);border-color:var(--gold-pale)">
+<h3 style="color:var(--gold)">◆ Note</h3>
+<p style="font-size:0.85rem;color:var(--dark3);line-height:1.55">All calculations run locally in your browser. No data is sent to our servers.</p>
+</div></div>
+</div>
+<footer>
+  <div class="footer-inner">
+    <div class="footer-bottom" style="border-top:none;padding-top:0">
+      <span>© 2025 TradingCalc.com — Educational use only. Not financial advice.</span>
+      <div><a href="../privacy.html">Privacy</a>&nbsp;&nbsp;<a href="../about.html">About</a></div>
+    </div>
+  </div>
+</footer>
+<script src="../js/common.js"></script>
+</body></html>

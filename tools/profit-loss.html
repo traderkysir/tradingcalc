@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3481664153679424" crossorigin="anonymous"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Profit / Loss Calculator — TradingCalc</title>
+<meta name="description" content="Calculate net P&L for any trade including commissions.">
+<link rel="canonical" href="https://tradingcalc.com/tools/profit-loss.html">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <a href="../index.html" class="logo">📈 Trading<span>Calc</span></a>
+    <nav><a href="../index.html">Home</a><a href="../about.html">About</a><a href="../privacy.html">Privacy</a></nav>
+  </div>
+</header>
+<div class="breadcrumb">
+  <div class="breadcrumb-inner">
+    <a href="../index.html">Home</a><span>›</span>P&L & Trade Math<span>›</span>Profit / Loss Calculator
+  </div>
+</div>
+<div class="calc-layout">
+<div>
+<div class="disclaimer">⚠️ For educational purposes only. Not financial advice. Always use proper risk management.</div>
+<div class="calc-card"><h1>Profit / Loss Calculator</h1>
+<p class="subtitle">Calculate exact trade P&L including commissions and fees.</p>
+<div class="toggle-row">
+<button class="toggle-btn active" onclick="setPLDir('long',this)">Long Trade</button>
+<button class="toggle-btn" onclick="setPLDir('short',this)">Short Trade</button>
+</div>
+<div class="form-row"><label>Entry Price ($)</label><input type="number" id="pl_entry" step="0.01" placeholder="e.g. 100.00"></div>
+<div class="form-row"><label>Exit Price ($)</label><input type="number" id="pl_exit" step="0.01" placeholder="e.g. 106.50"></div>
+<div class="form-row"><label>Shares / Contracts / Units</label><input type="number" id="pl_shares" placeholder="e.g. 100"></div>
+<div class="form-row"><label>Commission (round-trip, $)</label><input type="number" id="pl_comm" step="0.01" value="0" placeholder="0"></div>
+<button class="calc-btn" onclick="calcPL()">Calculate P&L</button>
+<div class="result-box" id="result">
+<div class="result-label">Net P&L</div>
+<div class="result-main" id="pl_main">—</div>
+<div class="result-grid">
+<div class="result-item"><div class="val" id="pl_gross">—</div><div class="lbl">Gross P&L</div></div>
+<div class="result-item"><div class="val neg" id="pl_fees">—</div><div class="lbl">Total Fees</div></div>
+<div class="result-item"><div class="val" id="pl_pct">—</div><div class="lbl">Return %</div></div>
+<div class="result-item"><div class="val" id="pl_r">—</div><div class="lbl">R multiple</div></div>
+</div></div>
+<script>
+var plDir='long';
+function setPLDir(d,btn){plDir=d;}
+function calcPL(){
+var entry=getNum('pl_entry'),exit=getNum('pl_exit'),shares=getNum('pl_shares'),comm=getNum('pl_comm')||0;
+if(isNaN(entry)||isNaN(exit)||isNaN(shares))return alert('Please fill in all fields.');
+var gross=plDir==='long'?(exit-entry)*shares:(entry-exit)*shares;
+var net=gross-comm;
+var pct=(net/(entry*shares))*100;
+var el=document.getElementById('pl_main');
+el.textContent=(net>=0?'+':'')+fmtCurrency(net);
+el.className='result-main '+(net>=0?'positive':'negative');
+document.getElementById('pl_gross').textContent=(gross>=0?'+':'')+fmtCurrency(gross);
+document.getElementById('pl_gross').className='val '+(gross>=0?'pos':'neg');
+document.getElementById('pl_fees').textContent='-'+fmtCurrency(comm);
+document.getElementById('pl_pct').textContent=(pct>=0?'+':'')+pct.toFixed(2)+'%';
+document.getElementById('pl_pct').className='val '+(pct>=0?'pos':'neg');
+document.getElementById('pl_r').textContent='—';
+showResult('result');
+}
+</script></div>
+<div class="info-box" style="margin-top:20px"><h2>Gross vs. Net P&L</h2><p>Gross P&L is the raw profit or loss before commissions. Net P&L is what you actually keep. For high-frequency traders, commissions can erode 20–50% of gross profits. Tracking your commission-to-gross-profit ratio is an important efficiency metric.</p><p>For futures traders: multiply the point P&L by the contract's tick value. For example, 1 ES point = $50, so a 10-point gain on 2 contracts = $1,000 gross.</p></div>
+</div>
+<div class="sidebar">
+<div class="sidebar-card"><h3>Related Tools</h3><ul class="sidebar-links"><li><a href="profit-loss.html"><span class="dot"></span>Profit/Loss</a></li><li><a href="break-even.html"><span class="dot"></span>Break-Even</a></li><li><a href="average-down.html"><span class="dot"></span>Average Down</a></li><li><a href="trading-fees.html"><span class="dot"></span>Trading Fees</a></li><li><a href="pip-value.html"><span class="dot"></span>Pip Value</a></li><li><a href="futures-value.html"><span class="dot"></span>Futures Value</a></li></ul></div>
+<div class="sidebar-card" style="background:var(--gold-faint);border-color:var(--gold-pale)">
+<h3 style="color:var(--gold)">◆ Note</h3>
+<p style="font-size:0.85rem;color:var(--dark3);line-height:1.55">All calculations run locally in your browser. No data is sent to our servers.</p>
+</div></div>
+</div>
+<footer>
+  <div class="footer-inner">
+    <div class="footer-bottom" style="border-top:none;padding-top:0">
+      <span>© 2025 TradingCalc.com — Educational use only. Not financial advice.</span>
+      <div><a href="../privacy.html">Privacy</a>&nbsp;&nbsp;<a href="../about.html">About</a></div>
+    </div>
+  </div>
+</footer>
+<script src="../js/common.js"></script>
+</body></html>

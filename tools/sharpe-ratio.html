@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3481664153679424" crossorigin="anonymous"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sharpe Ratio Calculator — TradingCalc</title>
+<meta name="description" content="Risk-adjusted return for any strategy or portfolio.">
+<link rel="canonical" href="https://tradingcalc.com/tools/sharpe-ratio.html">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <a href="../index.html" class="logo">📈 Trading<span>Calc</span></a>
+    <nav><a href="../index.html">Home</a><a href="../about.html">About</a><a href="../privacy.html">Privacy</a></nav>
+  </div>
+</header>
+<div class="breadcrumb">
+  <div class="breadcrumb-inner">
+    <a href="../index.html">Home</a><span>›</span>Statistics<span>›</span>Sharpe Ratio Calculator
+  </div>
+</div>
+<div class="calc-layout">
+<div>
+<div class="disclaimer">⚠️ For educational purposes only. Not financial advice. Always use proper risk management.</div>
+<div class="calc-card"><h1>Sharpe Ratio Calculator</h1>
+<p class="subtitle">Measure return per unit of risk for any trading strategy.</p>
+<div class="form-row"><label>Average Period Return (%)</label><input type="number" id="sr_avg" step="0.01" placeholder="e.g. 1.5"></div>
+<div class="form-row"><label>Return Standard Deviation (%)</label><input type="number" id="sr_std" step="0.01" placeholder="e.g. 3.2"></div>
+<div class="form-row"><label>Risk-Free Rate (% per period)</label><input type="number" id="sr_rf" step="0.01" value="0.02" placeholder="0.02"></div>
+<div class="form-row"><label>Periods per Year</label>
+<select id="sr_periods">
+<option value="252">Daily (252 trading days)</option>
+<option value="52">Weekly (52 weeks)</option>
+<option value="12" selected>Monthly (12 months)</option>
+<option value="4">Quarterly (4 quarters)</option>
+</select>
+</div>
+<button class="calc-btn" onclick="calcSR()">Calculate Sharpe Ratio</button>
+<div class="result-box" id="result">
+<div class="result-label">Sharpe Ratio (Annualized)</div>
+<div class="result-main" id="sr_main">—</div>
+<div class="result-sub" id="sr_cat"></div>
+</div>
+<script>
+function calcSR(){
+var avg=getNum('sr_avg'),std=getNum('sr_std'),rf=getNum('sr_rf')||0,periods=parseFloat(getSel('sr_periods'));
+if(isNaN(avg)||isNaN(std)||std===0)return alert('Please fill in all fields.');
+var periodSharpe=(avg-rf)/std;
+var annualSharpe=periodSharpe*Math.sqrt(periods);
+annualSharpe=Math.round(annualSharpe*100)/100;
+var cat=annualSharpe<0?'Negative — underperforms risk-free':annualSharpe<0.5?'Poor':annualSharpe<1?'Below Average':annualSharpe<1.5?'Acceptable':annualSharpe<2?'Good':'Excellent (>2.0)';
+document.getElementById('sr_main').textContent=annualSharpe;
+document.getElementById('sr_cat').textContent='Rating: '+cat;
+showResult('result');
+}
+</script></div>
+<div class="info-box" style="margin-top:20px"><h2>Interpreting the Sharpe Ratio</h2><p>A Sharpe ratio above 1.0 is generally considered acceptable; above 2.0 is excellent. Most well-known hedge funds have Sharpe ratios between 0.5 and 1.5. Ratios above 3.0 are extremely rare outside of market-neutral or high-frequency strategies.</p><p>The Sharpe ratio penalizes both upside and downside volatility equally. The Sortino ratio (not shown here) only penalizes downside deviation, and is preferred by many systematic traders.</p></div>
+</div>
+<div class="sidebar">
+<div class="sidebar-card"><h3>Related Tools</h3><ul class="sidebar-links"><li><a href="win-rate.html"><span class="dot"></span>Win Rate</a></li><li><a href="sharpe-ratio.html"><span class="dot"></span>Sharpe Ratio</a></li><li><a href="expected-value.html"><span class="dot"></span>Expected Value</a></li><li><a href="annualized-return.html"><span class="dot"></span>CAGR</a></li><li><a href="profit-factor.html"><span class="dot"></span>Profit Factor</a></li></ul></div>
+<div class="sidebar-card" style="background:var(--gold-faint);border-color:var(--gold-pale)">
+<h3 style="color:var(--gold)">◆ Note</h3>
+<p style="font-size:0.85rem;color:var(--dark3);line-height:1.55">All calculations run locally in your browser. No data is sent to our servers.</p>
+</div></div>
+</div>
+<footer>
+  <div class="footer-inner">
+    <div class="footer-bottom" style="border-top:none;padding-top:0">
+      <span>© 2025 TradingCalc.com — Educational use only. Not financial advice.</span>
+      <div><a href="../privacy.html">Privacy</a>&nbsp;&nbsp;<a href="../about.html">About</a></div>
+    </div>
+  </div>
+</footer>
+<script src="../js/common.js"></script>
+</body></html>

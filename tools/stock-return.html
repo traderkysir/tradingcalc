@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3481664153679424" crossorigin="anonymous"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stock Return Calculator — TradingCalc</title>
+<meta name="description" content="Total return, gain/loss, and annualized return for any stock holding.">
+<link rel="canonical" href="https://tradingcalc.com/tools/stock-return.html">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <a href="../index.html" class="logo">📈 Trading<span>Calc</span></a>
+    <nav><a href="../index.html">Home</a><a href="../about.html">About</a><a href="../privacy.html">Privacy</a></nav>
+  </div>
+</header>
+<div class="breadcrumb">
+  <div class="breadcrumb-inner">
+    <a href="../index.html">Home</a><span>›</span>Investing<span>›</span>Stock Return Calculator
+  </div>
+</div>
+<div class="calc-layout">
+<div>
+<div class="disclaimer">⚠️ For educational purposes only. Not financial advice. Always use proper risk management.</div>
+<div class="calc-card"><h1>Stock Return Calculator</h1>
+<p class="subtitle">Total return and annualized performance for any stock position.</p>
+<div class="form-row"><label>Buy Price per Share ($)</label><input type="number" id="str_buy" step="0.01" placeholder="e.g. 45.00"></div>
+<div class="form-row"><label>Sell Price per Share ($)</label><input type="number" id="str_sell" step="0.01" placeholder="e.g. 63.50"></div>
+<div class="form-row"><label>Number of Shares</label><input type="number" id="str_shares" placeholder="e.g. 200"></div>
+<div class="form-row"><label>Dividends Received ($)</label><input type="number" id="str_div" value="0" placeholder="0"></div>
+<div class="form-row"><label>Holding Period</label>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+<input type="number" id="str_years" placeholder="Years" min="0">
+<input type="number" id="str_months" placeholder="Months" min="0" max="11">
+</div>
+</div>
+<button class="calc-btn" onclick="calcSTR()">Calculate Return</button>
+<div class="result-box" id="result">
+<div class="result-label">Total Return</div>
+<div class="result-main" id="str_main">—</div>
+<div class="result-grid">
+<div class="result-item"><div class="val" id="str_dollar">—</div><div class="lbl">Dollar Gain</div></div>
+<div class="result-item"><div class="val" id="str_pct">—</div><div class="lbl">% Return</div></div>
+<div class="result-item"><div class="val" id="str_annualized">—</div><div class="lbl">Annualized Return</div></div>
+<div class="result-item"><div class="val" id="str_invested">—</div><div class="lbl">Total Invested</div></div>
+</div></div>
+<script>
+function calcSTR(){
+var buy=getNum('str_buy'),sell=getNum('str_sell'),shares=getNum('str_shares'),div=getNum('str_div')||0;
+var years=getNum('str_years')||0,months=getNum('str_months')||0;
+var totalYears=years+months/12;
+if(isNaN(buy)||isNaN(sell)||isNaN(shares))return alert('Please fill in all fields.');
+var invested=buy*shares;
+var proceeds=sell*shares+div;
+var dollarGain=proceeds-invested;
+var pct=(dollarGain/invested)*100;
+var annualized=totalYears>0?(Math.pow(proceeds/invested,1/totalYears)-1)*100:NaN;
+var el=document.getElementById('str_main');
+el.textContent=(pct>=0?'+':'')+pct.toFixed(2)+'%';
+el.className='result-main '+(pct>=0?'positive':'negative');
+document.getElementById('str_dollar').textContent=(dollarGain>=0?'+':'')+fmtCurrency(dollarGain);
+document.getElementById('str_dollar').className='val '+(dollarGain>=0?'pos':'neg');
+document.getElementById('str_pct').textContent=(pct>=0?'+':'')+pct.toFixed(2)+'%';
+document.getElementById('str_pct').className='val '+(pct>=0?'pos':'neg');
+document.getElementById('str_annualized').textContent=isNaN(annualized)?'—':(annualized>=0?'+':'')+annualized.toFixed(2)+'%';
+document.getElementById('str_invested').textContent=fmtCurrency(invested);
+showResult('result');
+}
+</script></div>
+<div class="info-box" style="margin-top:20px"><h2>Total Return vs. Price Return</h2><p>Total return includes both price appreciation and dividends received. A stock that went from $45 to $63.50 over 3 years has an 41.1% price return and ~13.8% CAGR — but if it also paid $3 in dividends, your actual total return is higher.</p><p>Always include dividends when evaluating long-term stock performance. For high-dividend stocks, the dividend yield can contribute significantly to total return even with modest price appreciation.</p></div>
+</div>
+<div class="sidebar">
+<div class="sidebar-card"><h3>Related Tools</h3><ul class="sidebar-links"><li><a href="compound-interest.html"><span class="dot"></span>Compound Interest</a></li><li><a href="stock-return.html"><span class="dot"></span>Stock Return</a></li><li><a href="dca.html"><span class="dot"></span>DCA</a></li><li><a href="dividend-yield.html"><span class="dot"></span>Dividend Yield</a></li><li><a href="margin-calculator.html"><span class="dot"></span>Margin</a></li><li><a href="leverage.html"><span class="dot"></span>Leverage</a></li><li><a href="fibonacci.html"><span class="dot"></span>Fibonacci</a></li><li><a href="portfolio-allocation.html"><span class="dot"></span>Portfolio Alloc</a></li></ul></div>
+<div class="sidebar-card" style="background:var(--gold-faint);border-color:var(--gold-pale)">
+<h3 style="color:var(--gold)">◆ Note</h3>
+<p style="font-size:0.85rem;color:var(--dark3);line-height:1.55">All calculations run locally in your browser. No data is sent to our servers.</p>
+</div></div>
+</div>
+<footer>
+  <div class="footer-inner">
+    <div class="footer-bottom" style="border-top:none;padding-top:0">
+      <span>© 2025 TradingCalc.com — Educational use only. Not financial advice.</span>
+      <div><a href="../privacy.html">Privacy</a>&nbsp;&nbsp;<a href="../about.html">About</a></div>
+    </div>
+  </div>
+</footer>
+<script src="../js/common.js"></script>
+</body></html>

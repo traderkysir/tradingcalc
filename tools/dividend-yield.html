@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3481664153679424" crossorigin="anonymous"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dividend Yield Calculator — TradingCalc</title>
+<meta name="description" content="Annual dividend income, yield, and yield on cost for any stock.">
+<link rel="canonical" href="https://tradingcalc.com/tools/dividend-yield.html">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <a href="../index.html" class="logo">📈 Trading<span>Calc</span></a>
+    <nav><a href="../index.html">Home</a><a href="../about.html">About</a><a href="../privacy.html">Privacy</a></nav>
+  </div>
+</header>
+<div class="breadcrumb">
+  <div class="breadcrumb-inner">
+    <a href="../index.html">Home</a><span>›</span>Investing<span>›</span>Dividend Yield Calculator
+  </div>
+</div>
+<div class="calc-layout">
+<div>
+<div class="disclaimer">⚠️ For educational purposes only. Not financial advice. Always use proper risk management.</div>
+<div class="calc-card"><h1>Dividend Yield Calculator</h1>
+<p class="subtitle">Income, yield, and yield on cost for dividend-paying stocks.</p>
+<div class="form-row"><label>Current Stock Price ($)</label><input type="number" id="dy_price" step="0.01" placeholder="e.g. 85.00"></div>
+<div class="form-row"><label>Annual Dividend per Share ($)</label><input type="number" id="dy_div" step="0.01" placeholder="e.g. 3.20"></div>
+<div class="form-row"><label>Number of Shares</label><input type="number" id="dy_shares" placeholder="e.g. 500"></div>
+<div class="form-row"><label>Your Cost Basis per Share ($)</label><input type="number" id="dy_cost" step="0.01" placeholder="e.g. 62.00"></div>
+<button class="calc-btn" onclick="calcDY()">Calculate Yield</button>
+<div class="result-box" id="result">
+<div class="result-label">Current Dividend Yield</div>
+<div class="result-main pos" id="dy_main">—</div>
+<div class="result-grid">
+<div class="result-item"><div class="val" id="dy_annual_income">—</div><div class="lbl">Annual Income</div></div>
+<div class="result-item"><div class="val" id="dy_monthly_income">—</div><div class="lbl">Monthly Income</div></div>
+<div class="result-item"><div class="val pos" id="dy_yoc">—</div><div class="lbl">Yield on Cost</div></div>
+<div class="result-item"><div class="val" id="dy_market_val">—</div><div class="lbl">Market Value</div></div>
+</div></div>
+<script>
+function calcDY(){
+var price=getNum('dy_price'),div=getNum('dy_div'),shares=getNum('dy_shares'),cost=getNum('dy_cost');
+if(isNaN(price)||isNaN(div))return alert('Please enter price and dividend.');
+var yld=(div/price)*100;
+var annualIncome=!isNaN(shares)?div*shares:NaN;
+var monthlyIncome=!isNaN(annualIncome)?annualIncome/12:NaN;
+var yoc=!isNaN(cost)?(div/cost)*100:NaN;
+var mktVal=!isNaN(shares)?price*shares:NaN;
+document.getElementById('dy_main').textContent=yld.toFixed(2)+'%';
+document.getElementById('dy_annual_income').textContent=isNaN(annualIncome)?'—':fmtCurrency(annualIncome);
+document.getElementById('dy_monthly_income').textContent=isNaN(monthlyIncome)?'—':fmtCurrency(monthlyIncome);
+document.getElementById('dy_yoc').textContent=isNaN(yoc)?'—':yoc.toFixed(2)+'%';
+document.getElementById('dy_market_val').textContent=isNaN(mktVal)?'—':fmtCurrency(mktVal);
+showResult('result');
+}
+</script></div>
+<div class="info-box" style="margin-top:20px"><h2>Yield on Cost vs. Current Yield</h2><p>Current yield = annual dividend ÷ current price. Yield on cost (YOC) = annual dividend ÷ your original cost basis. Long-term dividend investors often have YOC of 8–15% on stocks with modest current yields — because the dividend has grown significantly since their original purchase.</p><p>When evaluating dividend stocks, look at dividend growth rate over 5–10 years, not just current yield. High current yields often signal that the dividend may be at risk of being cut.</p></div>
+</div>
+<div class="sidebar">
+<div class="sidebar-card"><h3>Related Tools</h3><ul class="sidebar-links"><li><a href="compound-interest.html"><span class="dot"></span>Compound Interest</a></li><li><a href="stock-return.html"><span class="dot"></span>Stock Return</a></li><li><a href="dca.html"><span class="dot"></span>DCA</a></li><li><a href="dividend-yield.html"><span class="dot"></span>Dividend Yield</a></li><li><a href="margin-calculator.html"><span class="dot"></span>Margin</a></li><li><a href="leverage.html"><span class="dot"></span>Leverage</a></li><li><a href="fibonacci.html"><span class="dot"></span>Fibonacci</a></li><li><a href="portfolio-allocation.html"><span class="dot"></span>Portfolio Alloc</a></li></ul></div>
+<div class="sidebar-card" style="background:var(--gold-faint);border-color:var(--gold-pale)">
+<h3 style="color:var(--gold)">◆ Note</h3>
+<p style="font-size:0.85rem;color:var(--dark3);line-height:1.55">All calculations run locally in your browser. No data is sent to our servers.</p>
+</div></div>
+</div>
+<footer>
+  <div class="footer-inner">
+    <div class="footer-bottom" style="border-top:none;padding-top:0">
+      <span>© 2025 TradingCalc.com — Educational use only. Not financial advice.</span>
+      <div><a href="../privacy.html">Privacy</a>&nbsp;&nbsp;<a href="../about.html">About</a></div>
+    </div>
+  </div>
+</footer>
+<script src="../js/common.js"></script>
+</body></html>

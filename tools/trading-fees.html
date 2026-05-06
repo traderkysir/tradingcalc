@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3481664153679424" crossorigin="anonymous"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trading Fee Calculator — TradingCalc</title>
+<meta name="description" content="Total cost of a round-trip trade including all fees.">
+<link rel="canonical" href="https://tradingcalc.com/tools/trading-fees.html">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <a href="../index.html" class="logo">📈 Trading<span>Calc</span></a>
+    <nav><a href="../index.html">Home</a><a href="../about.html">About</a><a href="../privacy.html">Privacy</a></nav>
+  </div>
+</header>
+<div class="breadcrumb">
+  <div class="breadcrumb-inner">
+    <a href="../index.html">Home</a><span>›</span>P&L & Trade Math<span>›</span>Trading Fee Calculator
+  </div>
+</div>
+<div class="calc-layout">
+<div>
+<div class="disclaimer">⚠️ For educational purposes only. Not financial advice. Always use proper risk management.</div>
+<div class="calc-card"><h1>Trading Fee Calculator</h1>
+<p class="subtitle">Full round-trip cost analysis for stocks, futures, and forex.</p>
+<div class="form-row"><label>Asset Type</label>
+<select id="tf_type" onchange="tfToggle()">
+<option value="stock">Stock / ETF</option>
+<option value="futures">Futures</option>
+<option value="forex">Forex</option>
+</select>
+</div>
+<div id="tf_stock">
+<div class="form-row"><label>Share Price ($)</label><input type="number" id="tf_price" step="0.01" placeholder="e.g. 150.00"></div>
+<div class="form-row"><label>Number of Shares</label><input type="number" id="tf_shares" placeholder="e.g. 100"></div>
+<div class="form-row"><label>Commission per Side ($)</label><input type="number" id="tf_comm" step="0.01" value="0" placeholder="0"></div>
+<div class="form-row"><label>SEC Fee (per $1M notional)</label><input type="number" id="tf_sec" step="0.01" value="22.90" placeholder="22.90"></div>
+</div>
+<div id="tf_futures" class="hidden">
+<div class="form-row"><label>Contracts</label><input type="number" id="tf_contracts" placeholder="e.g. 2"></div>
+<div class="form-row"><label>Commission per Contract per Side ($)</label><input type="number" id="tf_fcomm" step="0.01" placeholder="e.g. 2.25"></div>
+<div class="form-row"><label>Exchange Fee per Side ($)</label><input type="number" id="tf_exch" step="0.01" value="1.50" placeholder="1.50"></div>
+</div>
+<div id="tf_forex" class="hidden">
+<div class="form-row"><label>Lot Size (standard=100,000)</label><input type="number" id="tf_lotsize" value="100000" placeholder="100000"></div>
+<div class="form-row"><label>Spread (pips)</label><input type="number" id="tf_spread" step="0.1" placeholder="e.g. 1.2"></div>
+<div class="form-row"><label>Pip Value ($)</label><input type="number" id="tf_pipval" step="0.01" value="10" placeholder="10"></div>
+</div>
+<button class="calc-btn" onclick="calcTF()">Calculate Total Fees</button>
+<div class="result-box" id="result">
+<div class="result-label">Round-Trip Cost</div>
+<div class="result-main neg" id="tf_main">—</div>
+<div class="result-grid">
+<div class="result-item"><div class="val neg" id="tf_entry_fee">—</div><div class="lbl">Entry Fees</div></div>
+<div class="result-item"><div class="val neg" id="tf_exit_fee">—</div><div class="lbl">Exit Fees</div></div>
+<div class="result-item"><div class="val" id="tf_notional">—</div><div class="lbl">Notional Value</div></div>
+<div class="result-item"><div class="val" id="tf_bps">—</div><div class="lbl">Fee (basis points)</div></div>
+</div></div>
+<script>
+function tfToggle(){
+var t=getSel('tf_type');
+document.getElementById('tf_stock').classList.toggle('hidden',t!=='stock');
+document.getElementById('tf_futures').classList.toggle('hidden',t!=='futures');
+document.getElementById('tf_forex').classList.toggle('hidden',t!=='forex');
+}
+function calcTF(){
+var t=getSel('tf_type');var total=0,entry=0,exit=0,notional=0;
+if(t==='stock'){
+var price=getNum('tf_price'),shares=getNum('tf_shares'),comm=getNum('tf_comm')||0,sec=getNum('tf_sec')||0;
+if(isNaN(price)||isNaN(shares))return alert('Fill in price and shares.');
+notional=price*shares;var secFee=notional/1e6*sec;
+entry=comm+secFee/2;exit=comm+secFee/2;total=entry+exit;
+}else if(t==='futures'){
+var contracts=getNum('tf_contracts'),fcomm=getNum('tf_fcomm')||0,exch=getNum('tf_exch')||0;
+if(isNaN(contracts))return alert('Fill in contracts.');
+entry=(fcomm+exch)*contracts;exit=(fcomm+exch)*contracts;total=entry+exit;notional=0;
+}else{
+var lotsize=getNum('tf_lotsize'),spread=getNum('tf_spread'),pipval=getNum('tf_pipval');
+if(isNaN(lotsize)||isNaN(spread)||isNaN(pipval))return alert('Fill in all forex fields.');
+total=spread*pipval;entry=total/2;exit=total/2;notional=lotsize;
+}
+var bps=notional>0?(total/notional)*10000:0;
+document.getElementById('tf_main').textContent='-'+fmtCurrency(total);
+document.getElementById('tf_entry_fee').textContent='-'+fmtCurrency(entry);
+document.getElementById('tf_exit_fee').textContent='-'+fmtCurrency(exit);
+document.getElementById('tf_notional').textContent=notional>0?fmtCurrency(notional):'N/A';
+document.getElementById('tf_bps').textContent=bps>0?bps.toFixed(2)+' bps':'—';
+showResult('result');
+}
+</script></div>
+<div class="info-box" style="margin-top:20px"><h2>Why Fees Matter</h2><p>On a $15,000 position with $0 commissions and a 1-pip spread, the round-trip forex cost is still $10. For a trader making 20 trades/day, that is $200/day or $50,000/year in spread costs alone.</p><p>Always calculate your fees as a percentage of expected profit per trade. If fees represent more than 10–15% of your average win, your strategy may not be viable at scale.</p></div>
+</div>
+<div class="sidebar">
+<div class="sidebar-card"><h3>Related Tools</h3><ul class="sidebar-links"><li><a href="profit-loss.html"><span class="dot"></span>Profit/Loss</a></li><li><a href="break-even.html"><span class="dot"></span>Break-Even</a></li><li><a href="average-down.html"><span class="dot"></span>Average Down</a></li><li><a href="trading-fees.html"><span class="dot"></span>Trading Fees</a></li><li><a href="pip-value.html"><span class="dot"></span>Pip Value</a></li><li><a href="futures-value.html"><span class="dot"></span>Futures Value</a></li></ul></div>
+<div class="sidebar-card" style="background:var(--gold-faint);border-color:var(--gold-pale)">
+<h3 style="color:var(--gold)">◆ Note</h3>
+<p style="font-size:0.85rem;color:var(--dark3);line-height:1.55">All calculations run locally in your browser. No data is sent to our servers.</p>
+</div></div>
+</div>
+<footer>
+  <div class="footer-inner">
+    <div class="footer-bottom" style="border-top:none;padding-top:0">
+      <span>© 2025 TradingCalc.com — Educational use only. Not financial advice.</span>
+      <div><a href="../privacy.html">Privacy</a>&nbsp;&nbsp;<a href="../about.html">About</a></div>
+    </div>
+  </div>
+</footer>
+<script src="../js/common.js"></script>
+</body></html>

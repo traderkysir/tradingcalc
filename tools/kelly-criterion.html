@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3481664153679424" crossorigin="anonymous"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kelly Criterion Calculator — TradingCalc</title>
+<meta name="description" content="Optimal bet sizing fraction for maximum long-run growth.">
+<link rel="canonical" href="https://tradingcalc.com/tools/kelly-criterion.html">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <a href="../index.html" class="logo">📈 Trading<span>Calc</span></a>
+    <nav><a href="../index.html">Home</a><a href="../about.html">About</a><a href="../privacy.html">Privacy</a></nav>
+  </div>
+</header>
+<div class="breadcrumb">
+  <div class="breadcrumb-inner">
+    <a href="../index.html">Home</a><span>›</span>Risk Management<span>›</span>Kelly Criterion Calculator
+  </div>
+</div>
+<div class="calc-layout">
+<div>
+<div class="disclaimer">⚠️ For educational purposes only. Not financial advice. Always use proper risk management.</div>
+<div class="calc-card"><h1>Kelly Criterion Calculator</h1>
+<p class="subtitle">Mathematically optimal position sizing based on your edge.</p>
+<div class="form-row"><label>Win Rate (%)</label><input type="number" id="kc_wr" step="0.1" placeholder="e.g. 55"></div>
+<div class="form-row"><label>Average Win ($)</label><input type="number" id="kc_win" step="0.01" placeholder="e.g. 300"></div>
+<div class="form-row"><label>Average Loss ($)</label><input type="number" id="kc_loss" step="0.01" placeholder="e.g. 150"></div>
+<button class="calc-btn" onclick="calcKC()">Calculate Kelly %</button>
+<div class="result-box" id="result">
+<div class="result-label">Full Kelly</div>
+<div class="result-main" id="kc_full">—</div>
+<div class="result-grid">
+<div class="result-item"><div class="val" id="kc_half">—</div><div class="lbl">Half Kelly (safer)</div></div>
+<div class="result-item"><div class="val" id="kc_quarter">—</div><div class="lbl">Quarter Kelly</div></div>
+<div class="result-item"><div class="val" id="kc_ev">—</div><div class="lbl">Expected Value / trade</div></div>
+<div class="result-item"><div class="val" id="kc_edge">—</div><div class="lbl">Edge</div></div>
+</div>
+<div class="result-sub" id="kc_note"></div>
+</div>
+<script>
+function calcKC(){
+var wr=getNum('kc_wr')/100,win=getNum('kc_win'),loss=getNum('kc_loss');
+if(isNaN(wr)||isNaN(win)||isNaN(loss)||loss===0)return alert('Please fill in all fields.');
+var lr=win/loss;
+var kelly=(wr-(1-wr)/lr)*100;
+var ev=wr*win-(1-wr)*loss;
+document.getElementById('kc_full').textContent=kelly>0?kelly.toFixed(2)+'%':'No Edge';
+document.getElementById('kc_half').textContent=kelly>0?(kelly/2).toFixed(2)+'%':'—';
+document.getElementById('kc_quarter').textContent=kelly>0?(kelly/4).toFixed(2)+'%':'—';
+document.getElementById('kc_ev').textContent=(ev>=0?'+':'')+ev.toFixed(2);
+document.getElementById('kc_edge').textContent=(ev>=0?'+':'')+((ev/loss)*100).toFixed(2)+'%';
+document.getElementById('kc_note').textContent=kelly<=0?'Negative edge — do not trade this setup.':kelly>25?'Full Kelly is aggressive. Most traders use Half Kelly or less.':'Half Kelly recommended for real trading.';
+showResult('result');
+}
+</script></div>
+<div class="info-box" style="margin-top:20px"><h2>Kelly Criterion Formula</h2><p>Kelly % = W − (1−W) / R, where W = win probability and R = win/loss ratio. The Kelly formula maximizes the geometric growth rate of your bankroll in the long run.</p><p>In practice, most professional traders use Half Kelly (50% of full Kelly) or less. Full Kelly is mathematically optimal but causes extreme account volatility. Kelly is highly sensitive to input accuracy — be conservative in your estimates.</p></div>
+</div>
+<div class="sidebar">
+<div class="sidebar-card"><h3>Related Tools</h3><ul class="sidebar-links"><li><a href="position-size.html"><span class="dot"></span>Position Size</a></li><li><a href="risk-reward.html"><span class="dot"></span>Risk/Reward</a></li><li><a href="kelly-criterion.html"><span class="dot"></span>Kelly Criterion</a></li><li><a href="risk-of-ruin.html"><span class="dot"></span>Risk of Ruin</a></li><li><a href="drawdown.html"><span class="dot"></span>Drawdown</a></li><li><a href="atr-stop.html"><span class="dot"></span>ATR Stop</a></li></ul></div>
+<div class="sidebar-card" style="background:var(--gold-faint);border-color:var(--gold-pale)">
+<h3 style="color:var(--gold)">◆ Note</h3>
+<p style="font-size:0.85rem;color:var(--dark3);line-height:1.55">All calculations run locally in your browser. No data is sent to our servers.</p>
+</div></div>
+</div>
+<footer>
+  <div class="footer-inner">
+    <div class="footer-bottom" style="border-top:none;padding-top:0">
+      <span>© 2025 TradingCalc.com — Educational use only. Not financial advice.</span>
+      <div><a href="../privacy.html">Privacy</a>&nbsp;&nbsp;<a href="../about.html">About</a></div>
+    </div>
+  </div>
+</footer>
+<script src="../js/common.js"></script>
+</body></html>

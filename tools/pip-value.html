@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3481664153679424" crossorigin="anonymous"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pip Value Calculator — TradingCalc</title>
+<meta name="description" content="Dollar value per pip for forex pairs based on lot size.">
+<link rel="canonical" href="https://tradingcalc.com/tools/pip-value.html">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <a href="../index.html" class="logo">📈 Trading<span>Calc</span></a>
+    <nav><a href="../index.html">Home</a><a href="../about.html">About</a><a href="../privacy.html">Privacy</a></nav>
+  </div>
+</header>
+<div class="breadcrumb">
+  <div class="breadcrumb-inner">
+    <a href="../index.html">Home</a><span>›</span>P&L & Trade Math<span>›</span>Pip Value Calculator
+  </div>
+</div>
+<div class="calc-layout">
+<div>
+<div class="disclaimer">⚠️ For educational purposes only. Not financial advice. Always use proper risk management.</div>
+<div class="calc-card"><h1>Pip Value Calculator</h1>
+<p class="subtitle">Exact dollar value per pip for any forex pair and lot size.</p>
+<div class="form-row"><label>Currency Pair</label>
+<select id="pv_pair">
+<option value="major">Major pair (USD as quote: EUR/USD, GBP/USD)</option>
+<option value="usd_base">USD as base (USD/JPY, USD/CAD, USD/CHF)</option>
+<option value="cross">Cross pair (EUR/JPY, GBP/JPY)</option>
+</select>
+</div>
+<div class="form-row"><label>Current Exchange Rate</label><input type="number" id="pv_rate" step="0.0001" placeholder="e.g. 1.0850"></div>
+<div class="form-row"><label>Lot Size</label>
+<select id="pv_lot">
+<option value="100000">Standard Lot (100,000)</option>
+<option value="10000">Mini Lot (10,000)</option>
+<option value="1000">Micro Lot (1,000)</option>
+<option value="custom">Custom</option>
+</select>
+</div>
+<div id="pv_custom_row" class="form-row hidden"><label>Custom Lot Size</label><input type="number" id="pv_custom" placeholder="e.g. 50000"></div>
+<button class="calc-btn" onclick="calcPV()">Calculate Pip Value</button>
+<div class="result-box" id="result">
+<div class="result-label">Pip Value (USD)</div>
+<div class="result-main" id="pv_main">—</div>
+<div class="result-sub" id="pv_sub"></div>
+</div>
+<script>
+document.getElementById('pv_lot').addEventListener('change',function(){
+document.getElementById('pv_custom_row').classList.toggle('hidden',this.value!=='custom');
+});
+function calcPV(){
+var pair=getSel('pv_pair'),rate=getNum('pv_rate');
+var lotVal=getSel('pv_lot')==='custom'?getNum('pv_custom'):parseFloat(getSel('pv_lot'));
+if(isNaN(rate)||isNaN(lotVal))return alert('Please fill in all fields.');
+var pipVal;
+if(pair==='major')pipVal=0.0001*lotVal;
+else if(pair==='usd_base')pipVal=(0.01/rate)*lotVal;
+else pipVal=(0.01/rate)*lotVal;
+document.getElementById('pv_main').textContent='$'+pipVal.toFixed(2);
+document.getElementById('pv_sub').textContent='10 pips = $'+(pipVal*10).toFixed(2)+' | 50 pips = $'+(pipVal*50).toFixed(2)+' | 100 pips = $'+(pipVal*100).toFixed(2);
+showResult('result');
+}
+</script></div>
+<div class="info-box" style="margin-top:20px"><h2>How Pip Values Work</h2><p>A pip is the smallest price move in a currency pair — typically 0.0001 for most pairs, 0.01 for JPY pairs. The dollar value of a pip depends on the pair, lot size, and current exchange rate.</p><p>For EUR/USD with a standard lot: pip value = 0.0001 × 100,000 = $10 per pip. This is why knowing your pip value is critical for position sizing — a 20-pip stop on a standard lot = $200 risk.</p></div>
+</div>
+<div class="sidebar">
+<div class="sidebar-card"><h3>Related Tools</h3><ul class="sidebar-links"><li><a href="profit-loss.html"><span class="dot"></span>Profit/Loss</a></li><li><a href="break-even.html"><span class="dot"></span>Break-Even</a></li><li><a href="average-down.html"><span class="dot"></span>Average Down</a></li><li><a href="trading-fees.html"><span class="dot"></span>Trading Fees</a></li><li><a href="pip-value.html"><span class="dot"></span>Pip Value</a></li><li><a href="futures-value.html"><span class="dot"></span>Futures Value</a></li></ul></div>
+<div class="sidebar-card" style="background:var(--gold-faint);border-color:var(--gold-pale)">
+<h3 style="color:var(--gold)">◆ Note</h3>
+<p style="font-size:0.85rem;color:var(--dark3);line-height:1.55">All calculations run locally in your browser. No data is sent to our servers.</p>
+</div></div>
+</div>
+<footer>
+  <div class="footer-inner">
+    <div class="footer-bottom" style="border-top:none;padding-top:0">
+      <span>© 2025 TradingCalc.com — Educational use only. Not financial advice.</span>
+      <div><a href="../privacy.html">Privacy</a>&nbsp;&nbsp;<a href="../about.html">About</a></div>
+    </div>
+  </div>
+</footer>
+<script src="../js/common.js"></script>
+</body></html>

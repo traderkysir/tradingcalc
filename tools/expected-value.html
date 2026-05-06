@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3481664153679424" crossorigin="anonymous"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Expected Value Calculator — TradingCalc</title>
+<meta name="description" content="Mathematical edge per trade — the foundation of profitable trading.">
+<link rel="canonical" href="https://tradingcalc.com/tools/expected-value.html">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <a href="../index.html" class="logo">📈 Trading<span>Calc</span></a>
+    <nav><a href="../index.html">Home</a><a href="../about.html">About</a><a href="../privacy.html">Privacy</a></nav>
+  </div>
+</header>
+<div class="breadcrumb">
+  <div class="breadcrumb-inner">
+    <a href="../index.html">Home</a><span>›</span>Statistics<span>›</span>Expected Value Calculator
+  </div>
+</div>
+<div class="calc-layout">
+<div>
+<div class="disclaimer">⚠️ For educational purposes only. Not financial advice. Always use proper risk management.</div>
+<div class="calc-card"><h1>Expected Value Calculator</h1>
+<p class="subtitle">Calculate your mathematical edge per trade.</p>
+<div class="form-row"><label>Win Rate (%)</label><input type="number" id="ev_wr" step="0.1" placeholder="e.g. 45"></div>
+<div class="form-row"><label>Average Win ($)</label><input type="number" id="ev_win" step="0.01" placeholder="e.g. 300"></div>
+<div class="form-row"><label>Average Loss ($)</label><input type="number" id="ev_loss" step="0.01" placeholder="e.g. 150"></div>
+<div class="form-row"><label>Number of Trades to Simulate</label><input type="number" id="ev_trades" value="100" placeholder="100"></div>
+<button class="calc-btn" onclick="calcEV()">Calculate Edge</button>
+<div class="result-box" id="result">
+<div class="result-label">Expected Value per Trade</div>
+<div class="result-main" id="ev_main">—</div>
+<div class="result-grid">
+<div class="result-item"><div class="val" id="ev_pf">—</div><div class="lbl">Profit Factor</div></div>
+<div class="result-item"><div class="val" id="ev_total">—</div><div class="lbl">Expected over N trades</div></div>
+<div class="result-item"><div class="val" id="ev_rr">—</div><div class="lbl">Avg Win/Loss Ratio</div></div>
+<div class="result-item"><div class="val" id="ev_verdict">—</div><div class="lbl">Edge Status</div></div>
+</div></div>
+<script>
+function calcEV(){
+var wr=getNum('ev_wr')/100,win=getNum('ev_win'),loss=getNum('ev_loss'),trades=getNum('ev_trades')||100;
+if(isNaN(wr)||isNaN(win)||isNaN(loss))return alert('Please fill in all fields.');
+var lr=1-wr;
+var ev=wr*win-lr*loss;
+var pf=(wr*win)/(lr*loss);
+var rr=win/loss;
+var total=ev*trades;
+var el=document.getElementById('ev_main');
+el.textContent=(ev>=0?'+':'')+fmtCurrency(ev);
+el.className='result-main '+(ev>=0?'positive':'negative');
+document.getElementById('ev_pf').textContent=pf.toFixed(3);
+document.getElementById('ev_pf').className='val '+(pf>=1?'pos':'neg');
+document.getElementById('ev_total').textContent=(total>=0?'+':'')+fmtCurrency(total);
+document.getElementById('ev_total').className='val '+(total>=0?'pos':'neg');
+document.getElementById('ev_rr').textContent=rr.toFixed(2)+'x';
+document.getElementById('ev_verdict').textContent=ev>0?'✅ Positive Edge':'❌ No Edge';
+showResult('result');
+}
+</script></div>
+<div class="info-box" style="margin-top:20px"><h2>Expected Value Formula</h2><p>EV = (Win Rate × Avg Win) − (Loss Rate × Avg Loss). A positive EV means you have an edge. A negative EV means the strategy loses money over time — period.</p><p>Most profitable traders have EVs between $10–$100 per trade. The key to building wealth is combining positive EV with a high number of quality trades. Improving your average win-to-loss ratio even slightly has a large compounding effect.</p></div>
+</div>
+<div class="sidebar">
+<div class="sidebar-card"><h3>Related Tools</h3><ul class="sidebar-links"><li><a href="win-rate.html"><span class="dot"></span>Win Rate</a></li><li><a href="sharpe-ratio.html"><span class="dot"></span>Sharpe Ratio</a></li><li><a href="expected-value.html"><span class="dot"></span>Expected Value</a></li><li><a href="annualized-return.html"><span class="dot"></span>CAGR</a></li><li><a href="profit-factor.html"><span class="dot"></span>Profit Factor</a></li></ul></div>
+<div class="sidebar-card" style="background:var(--gold-faint);border-color:var(--gold-pale)">
+<h3 style="color:var(--gold)">◆ Note</h3>
+<p style="font-size:0.85rem;color:var(--dark3);line-height:1.55">All calculations run locally in your browser. No data is sent to our servers.</p>
+</div></div>
+</div>
+<footer>
+  <div class="footer-inner">
+    <div class="footer-bottom" style="border-top:none;padding-top:0">
+      <span>© 2025 TradingCalc.com — Educational use only. Not financial advice.</span>
+      <div><a href="../privacy.html">Privacy</a>&nbsp;&nbsp;<a href="../about.html">About</a></div>
+    </div>
+  </div>
+</footer>
+<script src="../js/common.js"></script>
+</body></html>

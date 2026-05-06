@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3481664153679424" crossorigin="anonymous"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ATR Stop Loss Calculator — TradingCalc</title>
+<meta name="description" content="Volatility-based stop placement using ATR multiples.">
+<link rel="canonical" href="https://tradingcalc.com/tools/atr-stop.html">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <a href="../index.html" class="logo">📈 Trading<span>Calc</span></a>
+    <nav><a href="../index.html">Home</a><a href="../about.html">About</a><a href="../privacy.html">Privacy</a></nav>
+  </div>
+</header>
+<div class="breadcrumb">
+  <div class="breadcrumb-inner">
+    <a href="../index.html">Home</a><span>›</span>Risk Management<span>›</span>ATR Stop Loss Calculator
+  </div>
+</div>
+<div class="calc-layout">
+<div>
+<div class="disclaimer">⚠️ For educational purposes only. Not financial advice. Always use proper risk management.</div>
+<div class="calc-card"><h1>ATR Stop Loss Calculator</h1>
+<p class="subtitle">Place stops based on current volatility, not arbitrary dollar amounts.</p>
+<div class="form-row"><label>Entry Price ($)</label><input type="number" id="atr_entry" step="0.01" placeholder="e.g. 450.00"></div>
+<div class="form-row"><label>ATR Value ($)</label><input type="number" id="atr_atr" step="0.01" placeholder="e.g. 6.50"></div>
+<div class="form-row"><label>ATR Multiplier</label>
+  <select id="atr_mult">
+    <option value="1">1x ATR (tight)</option>
+    <option value="1.5" selected>1.5x ATR (standard)</option>
+    <option value="2">2x ATR (wide)</option>
+    <option value="2.5">2.5x ATR (very wide)</option>
+    <option value="3">3x ATR (swing)</option>
+  </select>
+</div>
+<div class="form-row"><label>Direction</label>
+  <select id="atr_dir"><option value="long">Long (buy)</option><option value="short">Short (sell)</option></select>
+</div>
+<div class="form-row"><label>Account Size ($)</label><input type="number" id="atr_account" placeholder="e.g. 25000"></div>
+<div class="form-row"><label>Risk % per Trade</label><input type="number" id="atr_riskpct" step="0.1" value="1" placeholder="1"></div>
+<button class="calc-btn" onclick="calcATR()">Calculate Stop & Size</button>
+<div class="result-box" id="result">
+<div class="result-label">ATR-Based Stop Loss</div>
+<div class="result-main" id="atr_main">—</div>
+<div class="result-grid">
+<div class="result-item"><div class="val" id="atr_dist">—</div><div class="lbl">Stop Distance</div></div>
+<div class="result-item"><div class="val" id="atr_pct">—</div><div class="lbl">Stop % from Entry</div></div>
+<div class="result-item"><div class="val" id="atr_shares">—</div><div class="lbl">Shares (position size)</div></div>
+<div class="result-item"><div class="val" id="atr_dollar_risk">—</div><div class="lbl">$ Risk</div></div>
+</div></div>
+<script>
+function calcATR(){
+var entry=getNum('atr_entry'),atr=getNum('atr_atr'),mult=parseFloat(getSel('atr_mult'));
+var dir=getSel('atr_dir'),acc=getNum('atr_account'),rpct=getNum('atr_riskpct');
+if(isNaN(entry)||isNaN(atr))return alert('Please enter entry price and ATR.');
+var stopDist=atr*mult;
+var stopPrice=dir==='long'?entry-stopDist:entry+stopDist;
+var pct=stopDist/entry*100;
+document.getElementById('atr_main').textContent='$'+stopPrice.toFixed(2);
+document.getElementById('atr_dist').textContent='$'+stopDist.toFixed(2);
+document.getElementById('atr_pct').textContent=pct.toFixed(2)+'%';
+if(!isNaN(acc)&&!isNaN(rpct)){
+var dollarRisk=acc*(rpct/100);
+var shares=Math.floor(dollarRisk/stopDist);
+document.getElementById('atr_shares').textContent=shares.toLocaleString();
+document.getElementById('atr_dollar_risk').textContent='$'+dollarRisk.toFixed(2);
+}else{document.getElementById('atr_shares').textContent='—';document.getElementById('atr_dollar_risk').textContent='—';}
+showResult('result');
+}
+</script></div>
+<div class="info-box" style="margin-top:20px"><h2>ATR-Based Stops</h2><p>ATR (Average True Range) measures average daily price movement. Placing stops at 1.5–2× ATR ensures the stop is outside normal price noise, reducing the chance of getting stopped out by random volatility rather than actual trend reversal.</p><p>ATR values can be found on any charting platform. For day trading, use the ATR of your timeframe. For swing trades, use daily ATR. The standard multiplier range is 1.5x (for tight setups) to 3x (for wider swing trades).</p></div>
+</div>
+<div class="sidebar">
+<div class="sidebar-card"><h3>Related Tools</h3><ul class="sidebar-links"><li><a href="position-size.html"><span class="dot"></span>Position Size</a></li><li><a href="risk-reward.html"><span class="dot"></span>Risk/Reward</a></li><li><a href="kelly-criterion.html"><span class="dot"></span>Kelly Criterion</a></li><li><a href="risk-of-ruin.html"><span class="dot"></span>Risk of Ruin</a></li><li><a href="drawdown.html"><span class="dot"></span>Drawdown</a></li><li><a href="atr-stop.html"><span class="dot"></span>ATR Stop</a></li></ul></div>
+<div class="sidebar-card" style="background:var(--gold-faint);border-color:var(--gold-pale)">
+<h3 style="color:var(--gold)">◆ Note</h3>
+<p style="font-size:0.85rem;color:var(--dark3);line-height:1.55">All calculations run locally in your browser. No data is sent to our servers.</p>
+</div></div>
+</div>
+<footer>
+  <div class="footer-inner">
+    <div class="footer-bottom" style="border-top:none;padding-top:0">
+      <span>© 2025 TradingCalc.com — Educational use only. Not financial advice.</span>
+      <div><a href="../privacy.html">Privacy</a>&nbsp;&nbsp;<a href="../about.html">About</a></div>
+    </div>
+  </div>
+</footer>
+<script src="../js/common.js"></script>
+</body></html>

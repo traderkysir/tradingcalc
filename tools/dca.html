@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3481664153679424" crossorigin="anonymous"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dollar Cost Averaging Calculator — TradingCalc</title>
+<meta name="description" content="Average cost and total return from a regular DCA strategy.">
+<link rel="canonical" href="https://tradingcalc.com/tools/dca.html">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <a href="../index.html" class="logo">📈 Trading<span>Calc</span></a>
+    <nav><a href="../index.html">Home</a><a href="../about.html">About</a><a href="../privacy.html">Privacy</a></nav>
+  </div>
+</header>
+<div class="breadcrumb">
+  <div class="breadcrumb-inner">
+    <a href="../index.html">Home</a><span>›</span>Investing<span>›</span>Dollar Cost Averaging Calculator
+  </div>
+</div>
+<div class="calc-layout">
+<div>
+<div class="disclaimer">⚠️ For educational purposes only. Not financial advice. Always use proper risk management.</div>
+<div class="calc-card"><h1>Dollar Cost Averaging Calculator</h1>
+<p class="subtitle">Calculate your average cost per share from regular fixed investments.</p>
+<div class="form-row"><label>Fixed Investment Amount ($ per period)</label><input type="number" id="dca_amount" placeholder="e.g. 500"></div>
+<div class="form-row"><label>Number of Investment Periods</label><input type="number" id="dca_periods" placeholder="e.g. 12"></div>
+<div id="dca_prices_wrap">
+<div class="form-row"><label>Comma-separated prices (one per period, e.g. 100,95,110,88,105…)</label>
+<input type="text" id="dca_prices" placeholder="100,95,110,88,102,115,98,120,110,105,115,125"></div>
+</div>
+<div class="form-row"><label>Current Price ($)</label><input type="number" id="dca_current" step="0.01" placeholder="e.g. 125.00"></div>
+<button class="calc-btn" onclick="calcDCA()">Calculate DCA</button>
+<div class="result-box" id="result">
+<div class="result-label">Average Cost per Share</div>
+<div class="result-main" id="dca_main">—</div>
+<div class="result-grid">
+<div class="result-item"><div class="val" id="dca_shares">—</div><div class="lbl">Total Shares</div></div>
+<div class="result-item"><div class="val" id="dca_invested">—</div><div class="lbl">Total Invested</div></div>
+<div class="result-item"><div class="val" id="dca_value">—</div><div class="lbl">Current Value</div></div>
+<div class="result-item"><div class="val" id="dca_gain">—</div><div class="lbl">Unrealized Gain</div></div>
+</div></div>
+<script>
+function calcDCA(){
+var amount=getNum('dca_amount'),current=getNum('dca_current');
+var pricesStr=document.getElementById('dca_prices').value;
+if(isNaN(amount))return alert('Please enter investment amount.');
+var prices=pricesStr.split(",").map(s=>parseFloat(s.trim())).filter(v=>!isNaN(v)&&v>0);
+if(prices.length===0)return alert('Please enter at least one price.');
+var totalShares=0,totalInvested=0;
+prices.forEach(function(p){var sh=amount/p;totalShares+=sh;totalInvested+=amount;});
+var avgCost=totalInvested/totalShares;
+var currentVal=!isNaN(current)?totalShares*current:null;
+var gain=currentVal?currentVal-totalInvested:null;
+document.getElementById('dca_main').textContent='$'+avgCost.toFixed(4);
+document.getElementById('dca_shares').textContent=totalShares.toFixed(4);
+document.getElementById('dca_invested').textContent=fmtCurrency(totalInvested);
+document.getElementById('dca_value').textContent=currentVal?fmtCurrency(currentVal):'—';
+var gelEl=document.getElementById('dca_gain');
+if(gain!==null){gelEl.textContent=(gain>=0?'+':'')+fmtCurrency(gain);gelEl.className='val '+(gain>=0?'pos':'neg');}
+else gelEl.textContent='—';
+showResult('result');
+}
+</script></div>
+<div class="info-box" style="margin-top:20px"><h2>Why Dollar Cost Averaging Works</h2><p>DCA removes the need to time the market. By investing a fixed dollar amount regularly, you automatically buy more shares when prices are low and fewer when prices are high. This lowers your average cost per share over time compared to lump-sum buying at random points.</p><p>DCA is most effective during volatile or declining markets and for long-term investors who cannot time entries precisely. It also removes emotional decision-making from the investment process.</p></div>
+</div>
+<div class="sidebar">
+<div class="sidebar-card"><h3>Related Tools</h3><ul class="sidebar-links"><li><a href="compound-interest.html"><span class="dot"></span>Compound Interest</a></li><li><a href="stock-return.html"><span class="dot"></span>Stock Return</a></li><li><a href="dca.html"><span class="dot"></span>DCA</a></li><li><a href="dividend-yield.html"><span class="dot"></span>Dividend Yield</a></li><li><a href="margin-calculator.html"><span class="dot"></span>Margin</a></li><li><a href="leverage.html"><span class="dot"></span>Leverage</a></li><li><a href="fibonacci.html"><span class="dot"></span>Fibonacci</a></li><li><a href="portfolio-allocation.html"><span class="dot"></span>Portfolio Alloc</a></li></ul></div>
+<div class="sidebar-card" style="background:var(--gold-faint);border-color:var(--gold-pale)">
+<h3 style="color:var(--gold)">◆ Note</h3>
+<p style="font-size:0.85rem;color:var(--dark3);line-height:1.55">All calculations run locally in your browser. No data is sent to our servers.</p>
+</div></div>
+</div>
+<footer>
+  <div class="footer-inner">
+    <div class="footer-bottom" style="border-top:none;padding-top:0">
+      <span>© 2025 TradingCalc.com — Educational use only. Not financial advice.</span>
+      <div><a href="../privacy.html">Privacy</a>&nbsp;&nbsp;<a href="../about.html">About</a></div>
+    </div>
+  </div>
+</footer>
+<script src="../js/common.js"></script>
+</body></html>

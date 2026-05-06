@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3481664153679424" crossorigin="anonymous"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Average Down Calculator — TradingCalc</title>
+<meta name="description" content="New average cost after adding shares at a lower price.">
+<link rel="canonical" href="https://tradingcalc.com/tools/average-down.html">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <a href="../index.html" class="logo">📈 Trading<span>Calc</span></a>
+    <nav><a href="../index.html">Home</a><a href="../about.html">About</a><a href="../privacy.html">Privacy</a></nav>
+  </div>
+</header>
+<div class="breadcrumb">
+  <div class="breadcrumb-inner">
+    <a href="../index.html">Home</a><span>›</span>P&L & Trade Math<span>›</span>Average Down Calculator
+  </div>
+</div>
+<div class="calc-layout">
+<div>
+<div class="disclaimer">⚠️ For educational purposes only. Not financial advice. Always use proper risk management.</div>
+<div class="calc-card"><h1>Average Down Calculator</h1>
+<p class="subtitle">Calculate your new average cost after adding to a losing position.</p>
+<div class="form-row"><label>Original Entry Price ($)</label><input type="number" id="ad_entry1" step="0.01" placeholder="e.g. 50.00"></div>
+<div class="form-row"><label>Original Share Count</label><input type="number" id="ad_shares1" placeholder="e.g. 100"></div>
+<div class="form-row"><label>New Entry Price ($)</label><input type="number" id="ad_entry2" step="0.01" placeholder="e.g. 44.00"></div>
+<div class="form-row"><label>New Share Count</label><input type="number" id="ad_shares2" placeholder="e.g. 50"></div>
+<button class="calc-btn" onclick="calcAD()">Calculate New Average</button>
+<div class="result-box" id="result">
+<div class="result-label">New Average Cost</div>
+<div class="result-main" id="ad_main">—</div>
+<div class="result-grid">
+<div class="result-item"><div class="val" id="ad_total_cost">—</div><div class="lbl">Total Cost</div></div>
+<div class="result-item"><div class="val" id="ad_total_shares">—</div><div class="lbl">Total Shares</div></div>
+<div class="result-item"><div class="val" id="ad_reduction">—</div><div class="lbl">Cost Reduction</div></div>
+<div class="result-item"><div class="val neg" id="ad_current_loss">—</div><div class="lbl">Unrealized Loss</div></div>
+</div></div>
+<script>
+function calcAD(){
+var e1=getNum('ad_entry1'),s1=getNum('ad_shares1'),e2=getNum('ad_entry2'),s2=getNum('ad_shares2');
+if(isNaN(e1)||isNaN(s1)||isNaN(e2)||isNaN(s2))return alert('Please fill in all fields.');
+var totalCost=e1*s1+e2*s2;
+var totalShares=s1+s2;
+var avg=totalCost/totalShares;
+var reduction=e1-avg;
+var unrealizedLoss=(e2-e1)*s1;
+document.getElementById('ad_main').textContent='$'+avg.toFixed(4);
+document.getElementById('ad_total_cost').textContent='$'+totalCost.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+document.getElementById('ad_total_shares').textContent=totalShares.toLocaleString();
+document.getElementById('ad_reduction').textContent='-$'+reduction.toFixed(4);
+document.getElementById('ad_current_loss').textContent=fmtCurrency(unrealizedLoss);
+showResult('result');
+}
+</script></div>
+<div class="info-box" style="margin-top:20px"><h2>Averaging Down: Risks and Rewards</h2><p>Averaging down lowers your break-even price but increases total exposure and maximum loss. A position that was 1% of your account at first entry can become 3–4% after averaging down twice.</p><p>Professional traders have strict rules about averaging into losers: only average down if the original thesis is intact, never average down more than once, and define maximum position size before the first entry.</p></div>
+</div>
+<div class="sidebar">
+<div class="sidebar-card"><h3>Related Tools</h3><ul class="sidebar-links"><li><a href="profit-loss.html"><span class="dot"></span>Profit/Loss</a></li><li><a href="break-even.html"><span class="dot"></span>Break-Even</a></li><li><a href="average-down.html"><span class="dot"></span>Average Down</a></li><li><a href="trading-fees.html"><span class="dot"></span>Trading Fees</a></li><li><a href="pip-value.html"><span class="dot"></span>Pip Value</a></li><li><a href="futures-value.html"><span class="dot"></span>Futures Value</a></li></ul></div>
+<div class="sidebar-card" style="background:var(--gold-faint);border-color:var(--gold-pale)">
+<h3 style="color:var(--gold)">◆ Note</h3>
+<p style="font-size:0.85rem;color:var(--dark3);line-height:1.55">All calculations run locally in your browser. No data is sent to our servers.</p>
+</div></div>
+</div>
+<footer>
+  <div class="footer-inner">
+    <div class="footer-bottom" style="border-top:none;padding-top:0">
+      <span>© 2025 TradingCalc.com — Educational use only. Not financial advice.</span>
+      <div><a href="../privacy.html">Privacy</a>&nbsp;&nbsp;<a href="../about.html">About</a></div>
+    </div>
+  </div>
+</footer>
+<script src="../js/common.js"></script>
+</body></html>

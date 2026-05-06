@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3481664153679424" crossorigin="anonymous"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Annualized Return (CAGR) Calculator — TradingCalc</title>
+<meta name="description" content="Compound Annual Growth Rate for any investment period.">
+<link rel="canonical" href="https://tradingcalc.com/tools/annualized-return.html">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <a href="../index.html" class="logo">📈 Trading<span>Calc</span></a>
+    <nav><a href="../index.html">Home</a><a href="../about.html">About</a><a href="../privacy.html">Privacy</a></nav>
+  </div>
+</header>
+<div class="breadcrumb">
+  <div class="breadcrumb-inner">
+    <a href="../index.html">Home</a><span>›</span>Statistics<span>›</span>Annualized Return (CAGR) Calculator
+  </div>
+</div>
+<div class="calc-layout">
+<div>
+<div class="disclaimer">⚠️ For educational purposes only. Not financial advice. Always use proper risk management.</div>
+<div class="calc-card"><h1>Annualized Return (CAGR)</h1>
+<p class="subtitle">Compound Annual Growth Rate from start to end value.</p>
+<div class="form-row"><label>Starting Value ($)</label><input type="number" id="cagr_start" placeholder="e.g. 10000"></div>
+<div class="form-row"><label>Ending Value ($)</label><input type="number" id="cagr_end" placeholder="e.g. 18500"></div>
+<div class="form-row"><label>Investment Period</label>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+<input type="number" id="cagr_years" placeholder="Years" min="0">
+<input type="number" id="cagr_months" placeholder="Months (0–11)" min="0" max="11">
+</div>
+</div>
+<button class="calc-btn" onclick="calcCAGR()">Calculate CAGR</button>
+<div class="result-box" id="result">
+<div class="result-label">CAGR (Annualized Return)</div>
+<div class="result-main pos" id="cagr_main">—</div>
+<div class="result-grid">
+<div class="result-item"><div class="val" id="cagr_total">—</div><div class="lbl">Total Return</div></div>
+<div class="result-item"><div class="val" id="cagr_dollar">—</div><div class="lbl">Dollar Gain</div></div>
+<div class="result-item"><div class="val" id="cagr_double">—</div><div class="lbl">Doubling time (Rule 72)</div></div>
+<div class="result-item"><div class="val" id="cagr_5yr">—</div><div class="lbl">$10k → 5yr projection</div></div>
+</div></div>
+<script>
+function calcCAGR(){
+var start=getNum('cagr_start'),end=getNum('cagr_end');
+var years=getNum('cagr_years')||0,months=getNum('cagr_months')||0;
+var totalYears=years+months/12;
+if(isNaN(start)||isNaN(end)||totalYears<=0)return alert('Please fill in all fields.');
+var cagr=(Math.pow(end/start,1/totalYears)-1)*100;
+var totalReturn=(end/start-1)*100;
+var dollarGain=end-start;
+var doubling=cagr>0?72/cagr:Infinity;
+var proj5=10000*Math.pow(1+cagr/100,5);
+var el=document.getElementById('cagr_main');
+el.textContent=(cagr>=0?'+':'')+cagr.toFixed(2)+'%';
+el.className='result-main '+(cagr>=0?'positive':'negative');
+document.getElementById('cagr_total').textContent=(totalReturn>=0?'+':'')+totalReturn.toFixed(2)+'%';
+document.getElementById('cagr_dollar').textContent=(dollarGain>=0?'+':'')+fmtCurrency(dollarGain);
+document.getElementById('cagr_double').textContent=isFinite(doubling)?doubling.toFixed(1)+' years':'N/A';
+document.getElementById('cagr_5yr').textContent='$'+Math.round(proj5).toLocaleString();
+showResult('result');
+}
+</script></div>
+<div class="info-box" style="margin-top:20px"><h2>CAGR vs. Total Return</h2><p>Total return tells you how much you made overall; CAGR normalizes that to a per-year figure, making strategies of different durations comparable. A 50% gain over 5 years is only an 8.4% CAGR — far less impressive than it sounds.</p><p>The S&P 500 has historically returned ~10% CAGR before inflation. A trading strategy should significantly beat this threshold to justify the time and risk over passive investing.</p></div>
+</div>
+<div class="sidebar">
+<div class="sidebar-card"><h3>Related Tools</h3><ul class="sidebar-links"><li><a href="win-rate.html"><span class="dot"></span>Win Rate</a></li><li><a href="sharpe-ratio.html"><span class="dot"></span>Sharpe Ratio</a></li><li><a href="expected-value.html"><span class="dot"></span>Expected Value</a></li><li><a href="annualized-return.html"><span class="dot"></span>CAGR</a></li><li><a href="profit-factor.html"><span class="dot"></span>Profit Factor</a></li></ul></div>
+<div class="sidebar-card" style="background:var(--gold-faint);border-color:var(--gold-pale)">
+<h3 style="color:var(--gold)">◆ Note</h3>
+<p style="font-size:0.85rem;color:var(--dark3);line-height:1.55">All calculations run locally in your browser. No data is sent to our servers.</p>
+</div></div>
+</div>
+<footer>
+  <div class="footer-inner">
+    <div class="footer-bottom" style="border-top:none;padding-top:0">
+      <span>© 2025 TradingCalc.com — Educational use only. Not financial advice.</span>
+      <div><a href="../privacy.html">Privacy</a>&nbsp;&nbsp;<a href="../about.html">About</a></div>
+    </div>
+  </div>
+</footer>
+<script src="../js/common.js"></script>
+</body></html>

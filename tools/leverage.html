@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3481664153679424" crossorigin="anonymous"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leverage Calculator — TradingCalc</title>
+<meta name="description" content="Effective exposure, amplified P&L, and margin for leveraged positions.">
+<link rel="canonical" href="https://tradingcalc.com/tools/leverage.html">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <a href="../index.html" class="logo">📈 Trading<span>Calc</span></a>
+    <nav><a href="../index.html">Home</a><a href="../about.html">About</a><a href="../privacy.html">Privacy</a></nav>
+  </div>
+</header>
+<div class="breadcrumb">
+  <div class="breadcrumb-inner">
+    <a href="../index.html">Home</a><span>›</span>Investing<span>›</span>Leverage Calculator
+  </div>
+</div>
+<div class="calc-layout">
+<div>
+<div class="disclaimer">⚠️ For educational purposes only. Not financial advice. Always use proper risk management.</div>
+<div class="calc-card"><h1>Leverage Calculator</h1>
+<p class="subtitle">Understand your true exposure when trading with leverage.</p>
+<div class="form-row"><label>Account Equity ($)</label><input type="number" id="lev_equity" placeholder="e.g. 10000"></div>
+<div class="form-row"><label>Leverage Ratio</label>
+<select id="lev_ratio">
+<option value="2">2:1</option>
+<option value="3">3:1</option>
+<option value="5" selected>5:1</option>
+<option value="10">10:1</option>
+<option value="20">20:1</option>
+<option value="50">50:1</option>
+<option value="100">100:1</option>
+</select>
+</div>
+<div class="form-row"><label>Expected Price Move (%)</label><input type="number" id="lev_move" step="0.1" placeholder="e.g. 2"></div>
+<button class="calc-btn" onclick="calcLEV()">Calculate Exposure</button>
+<div class="result-box" id="result">
+<div class="result-label">Total Exposure</div>
+<div class="result-main" id="lev_main">—</div>
+<div class="result-grid">
+<div class="result-item"><div class="val" id="lev_gain">—</div><div class="lbl">Amplified Gain</div></div>
+<div class="result-item"><div class="val neg" id="lev_loss">—</div><div class="lbl">Amplified Loss</div></div>
+<div class="result-item"><div class="val" id="lev_gain_pct">—</div><div class="lbl">Return on Equity</div></div>
+<div class="result-item"><div class="val neg" id="lev_wipe">—</div><div class="lbl">% Move to Wipe Out</div></div>
+</div></div>
+<script>
+function calcLEV(){
+var equity=getNum('lev_equity'),lev=parseFloat(getSel('lev_ratio')),move=getNum('lev_move')||0;
+if(isNaN(equity))return alert('Please enter account equity.');
+var exposure=equity*lev;
+var gain=exposure*(move/100);
+var loss=exposure*(move/100);
+var gainPct=(gain/equity)*100;
+var wipeOut=(1/lev)*100;
+document.getElementById('lev_main').textContent=fmtCurrency(exposure);
+document.getElementById('lev_gain').textContent='+'+fmtCurrency(gain);
+document.getElementById('lev_loss').textContent='-'+fmtCurrency(loss);
+document.getElementById('lev_gain_pct').textContent=(gainPct>=0?'+':'')+gainPct.toFixed(2)+'%';
+document.getElementById('lev_wipe').textContent=wipeOut.toFixed(2)+'% adverse move';
+showResult('result');
+}
+</script></div>
+<div class="info-box" style="margin-top:20px"><h2>Understanding Leverage</h2><p>Leverage amplifies both gains and losses proportionally. At 10:1 leverage, a 1% move in the underlying = 10% gain or loss on your equity. At 100:1 (common in retail forex), a 1% adverse move wipes out 100% of your account.</p><p>Most professional traders use 2:1 to 5:1 leverage at most. Prop firm trading often involves high notional leverage but controlled by strict stop losses and position sizing rules.</p></div>
+</div>
+<div class="sidebar">
+<div class="sidebar-card"><h3>Related Tools</h3><ul class="sidebar-links"><li><a href="compound-interest.html"><span class="dot"></span>Compound Interest</a></li><li><a href="stock-return.html"><span class="dot"></span>Stock Return</a></li><li><a href="dca.html"><span class="dot"></span>DCA</a></li><li><a href="dividend-yield.html"><span class="dot"></span>Dividend Yield</a></li><li><a href="margin-calculator.html"><span class="dot"></span>Margin</a></li><li><a href="leverage.html"><span class="dot"></span>Leverage</a></li><li><a href="fibonacci.html"><span class="dot"></span>Fibonacci</a></li><li><a href="portfolio-allocation.html"><span class="dot"></span>Portfolio Alloc</a></li></ul></div>
+<div class="sidebar-card" style="background:var(--gold-faint);border-color:var(--gold-pale)">
+<h3 style="color:var(--gold)">◆ Note</h3>
+<p style="font-size:0.85rem;color:var(--dark3);line-height:1.55">All calculations run locally in your browser. No data is sent to our servers.</p>
+</div></div>
+</div>
+<footer>
+  <div class="footer-inner">
+    <div class="footer-bottom" style="border-top:none;padding-top:0">
+      <span>© 2025 TradingCalc.com — Educational use only. Not financial advice.</span>
+      <div><a href="../privacy.html">Privacy</a>&nbsp;&nbsp;<a href="../about.html">About</a></div>
+    </div>
+  </div>
+</footer>
+<script src="../js/common.js"></script>
+</body></html>

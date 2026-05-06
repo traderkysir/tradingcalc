@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3481664153679424" crossorigin="anonymous"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Profit Factor Calculator — TradingCalc</title>
+<meta name="description" content="Gross profit / gross loss — the most important trading edge metric.">
+<link rel="canonical" href="https://tradingcalc.com/tools/profit-factor.html">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <a href="../index.html" class="logo">📈 Trading<span>Calc</span></a>
+    <nav><a href="../index.html">Home</a><a href="../about.html">About</a><a href="../privacy.html">Privacy</a></nav>
+  </div>
+</header>
+<div class="breadcrumb">
+  <div class="breadcrumb-inner">
+    <a href="../index.html">Home</a><span>›</span>Statistics<span>›</span>Profit Factor Calculator
+  </div>
+</div>
+<div class="calc-layout">
+<div>
+<div class="disclaimer">⚠️ For educational purposes only. Not financial advice. Always use proper risk management.</div>
+<div class="calc-card"><h1>Profit Factor Calculator</h1>
+<p class="subtitle">Gross profit divided by gross loss across your trade history.</p>
+<div class="form-row"><label>Total Winning Trades ($)</label><input type="number" id="pf_wins" placeholder="e.g. 15000"></div>
+<div class="form-row"><label>Total Losing Trades ($)</label><input type="number" id="pf_losses" placeholder="e.g. 8000"></div>
+<div class="form-row"><label>Number of Winning Trades</label><input type="number" id="pf_nwins" placeholder="e.g. 55"></div>
+<div class="form-row"><label>Number of Losing Trades</label><input type="number" id="pf_nlosses" placeholder="e.g. 45"></div>
+<button class="calc-btn" onclick="calcPF()">Calculate Profit Factor</button>
+<div class="result-box" id="result">
+<div class="result-label">Profit Factor</div>
+<div class="result-main" id="pf_main">—</div>
+<div class="result-grid">
+<div class="result-item"><div class="val" id="pf_wr">—</div><div class="lbl">Win Rate</div></div>
+<div class="result-item"><div class="val" id="pf_avg_win">—</div><div class="lbl">Avg Win</div></div>
+<div class="result-item"><div class="val" id="pf_avg_loss">—</div><div class="lbl">Avg Loss</div></div>
+<div class="result-item"><div class="val" id="pf_net">—</div><div class="lbl">Net P&L</div></div>
+</div></div>
+<script>
+function calcPF(){
+var wins=getNum('pf_wins'),losses=getNum('pf_losses'),nw=getNum('pf_nwins'),nl=getNum('pf_nlosses');
+if(isNaN(wins)||isNaN(losses)||losses===0)return alert('Please fill in total winners and losers.');
+var pf=wins/losses;
+var wr=(!isNaN(nw)&&!isNaN(nl)&&(nw+nl)>0)?nw/(nw+nl)*100:NaN;
+var avgWin=!isNaN(nw)&&nw>0?wins/nw:NaN;
+var avgLoss=!isNaN(nl)&&nl>0?losses/nl:NaN;
+var net=wins-losses;
+var el=document.getElementById('pf_main');
+el.textContent=pf.toFixed(3);
+el.className='result-main '+(pf>=1?'positive':'negative');
+document.getElementById('pf_wr').textContent=isNaN(wr)?'—':wr.toFixed(1)+'%';
+document.getElementById('pf_avg_win').textContent=isNaN(avgWin)?'—':fmtCurrency(avgWin);
+document.getElementById('pf_avg_loss').textContent=isNaN(avgLoss)?'—':fmtCurrency(avgLoss);
+document.getElementById('pf_net').textContent=fmtCurrency(net);
+document.getElementById('pf_net').className='val '+(net>=0?'pos':'neg');
+showResult('result');
+}
+</script></div>
+<div class="info-box" style="margin-top:20px"><h2>Reading Profit Factor</h2><p>Profit Factor = Gross Profit ÷ Gross Loss. A PF of 1.0 means breakeven. PF > 1.5 is generally considered a viable strategy. PF > 2.0 is strong. PF > 3.0 should be treated with suspicion — it may indicate overfitting on limited data.</p><p>Profit factor is robust because it accounts for both frequency and magnitude of wins and losses in a single number. Aim for PF ≥ 1.5 on at least 200+ trades before trading a strategy live.</p></div>
+</div>
+<div class="sidebar">
+<div class="sidebar-card"><h3>Related Tools</h3><ul class="sidebar-links"><li><a href="win-rate.html"><span class="dot"></span>Win Rate</a></li><li><a href="sharpe-ratio.html"><span class="dot"></span>Sharpe Ratio</a></li><li><a href="expected-value.html"><span class="dot"></span>Expected Value</a></li><li><a href="annualized-return.html"><span class="dot"></span>CAGR</a></li><li><a href="profit-factor.html"><span class="dot"></span>Profit Factor</a></li></ul></div>
+<div class="sidebar-card" style="background:var(--gold-faint);border-color:var(--gold-pale)">
+<h3 style="color:var(--gold)">◆ Note</h3>
+<p style="font-size:0.85rem;color:var(--dark3);line-height:1.55">All calculations run locally in your browser. No data is sent to our servers.</p>
+</div></div>
+</div>
+<footer>
+  <div class="footer-inner">
+    <div class="footer-bottom" style="border-top:none;padding-top:0">
+      <span>© 2025 TradingCalc.com — Educational use only. Not financial advice.</span>
+      <div><a href="../privacy.html">Privacy</a>&nbsp;&nbsp;<a href="../about.html">About</a></div>
+    </div>
+  </div>
+</footer>
+<script src="../js/common.js"></script>
+</body></html>

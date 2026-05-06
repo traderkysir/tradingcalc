@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3481664153679424" crossorigin="anonymous"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Risk/Reward Calculator — TradingCalc</title>
+<meta name="description" content="Calculate R:R ratio and minimum win rate needed to be profitable.">
+<link rel="canonical" href="https://tradingcalc.com/tools/risk-reward.html">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <a href="../index.html" class="logo">📈 Trading<span>Calc</span></a>
+    <nav><a href="../index.html">Home</a><a href="../about.html">About</a><a href="../privacy.html">Privacy</a></nav>
+  </div>
+</header>
+<div class="breadcrumb">
+  <div class="breadcrumb-inner">
+    <a href="../index.html">Home</a><span>›</span>Risk Management<span>›</span>Risk/Reward Calculator
+  </div>
+</div>
+<div class="calc-layout">
+<div>
+<div class="disclaimer">⚠️ For educational purposes only. Not financial advice. Always use proper risk management.</div>
+<div class="calc-card"><h1>Risk / Reward Calculator</h1>
+<p class="subtitle">Evaluate a trade setup before you take it.</p>
+<div class="form-row"><label>Entry Price ($)</label><input type="number" id="rr_entry" step="0.01" placeholder="e.g. 100.00"></div>
+<div class="form-row"><label>Stop Loss Price ($)</label><input type="number" id="rr_stop" step="0.01" placeholder="e.g. 97.00"></div>
+<div class="form-row"><label>Target Price ($)</label><input type="number" id="rr_target" step="0.01" placeholder="e.g. 109.00"></div>
+<div class="form-row"><label>Shares / Contracts</label><input type="number" id="rr_shares" placeholder="e.g. 100"></div>
+<button class="calc-btn" onclick="calcRR()">Evaluate Trade</button>
+<div class="result-box" id="result">
+<div class="result-label">Risk / Reward Ratio</div>
+<div class="result-main" id="rr_main">—</div>
+<div class="result-grid">
+<div class="result-item"><div class="val neg" id="rr_risk_d">—</div><div class="lbl">Max Risk ($)</div></div>
+<div class="result-item"><div class="val pos" id="rr_reward_d">—</div><div class="lbl">Max Reward ($)</div></div>
+<div class="result-item"><div class="val" id="rr_min_wr">—</div><div class="lbl">Min Win Rate</div></div>
+<div class="result-item"><div class="val" id="rr_verdict">—</div><div class="lbl">Verdict</div></div>
+</div></div>
+<script>
+function calcRR(){
+var entry=getNum('rr_entry'),stop=getNum('rr_stop'),target=getNum('rr_target'),shares=getNum('rr_shares')||1;
+if(isNaN(entry)||isNaN(stop)||isNaN(target))return alert('Please fill in entry, stop, and target.');
+var risk=Math.abs(entry-stop)*shares;
+var reward=Math.abs(target-entry)*shares;
+var rr=reward/risk;
+var minWR=1/(1+rr)*100;
+document.getElementById('rr_main').textContent='1 : '+rr.toFixed(2);
+document.getElementById('rr_risk_d').textContent='-$'+risk.toFixed(2);
+document.getElementById('rr_reward_d').textContent='+$'+reward.toFixed(2);
+document.getElementById('rr_min_wr').textContent=minWR.toFixed(1)+'%';
+var verdict=rr>=2?'✅ Strong':rr>=1.5?'👍 Acceptable':rr>=1?'⚠️ Marginal':'❌ Poor';
+document.getElementById('rr_verdict').textContent=verdict;
+showResult('result');
+}
+</script></div>
+<div class="info-box" style="margin-top:20px"><h2>Why R:R Matters</h2><p>A 1:2 R:R trade only needs to win 34% of the time to break even (ignoring commissions). A 1:3 setup breaks even at just 25%. Most profitable traders aim for minimum 1:2 R:R, which gives room to be wrong more often than right and still profit.</p><p>Minimum win rate to break even = 1 ÷ (1 + R:R ratio).</p></div>
+</div>
+<div class="sidebar">
+<div class="sidebar-card"><h3>Related Tools</h3><ul class="sidebar-links"><li><a href="position-size.html"><span class="dot"></span>Position Size</a></li><li><a href="risk-reward.html"><span class="dot"></span>Risk/Reward</a></li><li><a href="kelly-criterion.html"><span class="dot"></span>Kelly Criterion</a></li><li><a href="risk-of-ruin.html"><span class="dot"></span>Risk of Ruin</a></li><li><a href="drawdown.html"><span class="dot"></span>Drawdown</a></li><li><a href="atr-stop.html"><span class="dot"></span>ATR Stop</a></li></ul></div>
+<div class="sidebar-card" style="background:var(--gold-faint);border-color:var(--gold-pale)">
+<h3 style="color:var(--gold)">◆ Note</h3>
+<p style="font-size:0.85rem;color:var(--dark3);line-height:1.55">All calculations run locally in your browser. No data is sent to our servers.</p>
+</div></div>
+</div>
+<footer>
+  <div class="footer-inner">
+    <div class="footer-bottom" style="border-top:none;padding-top:0">
+      <span>© 2025 TradingCalc.com — Educational use only. Not financial advice.</span>
+      <div><a href="../privacy.html">Privacy</a>&nbsp;&nbsp;<a href="../about.html">About</a></div>
+    </div>
+  </div>
+</footer>
+<script src="../js/common.js"></script>
+</body></html>

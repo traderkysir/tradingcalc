@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3481664153679424" crossorigin="anonymous"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Break-Even Price Calculator — TradingCalc</title>
+<meta name="description" content="Find your break-even after adding to a position.">
+<link rel="canonical" href="https://tradingcalc.com/tools/break-even.html">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <a href="../index.html" class="logo">📈 Trading<span>Calc</span></a>
+    <nav><a href="../index.html">Home</a><a href="../about.html">About</a><a href="../privacy.html">Privacy</a></nav>
+  </div>
+</header>
+<div class="breadcrumb">
+  <div class="breadcrumb-inner">
+    <a href="../index.html">Home</a><span>›</span>P&L & Trade Math<span>›</span>Break-Even Price Calculator
+  </div>
+</div>
+<div class="calc-layout">
+<div>
+<div class="disclaimer">⚠️ For educational purposes only. Not financial advice. Always use proper risk management.</div>
+<div class="calc-card"><h1>Break-Even Price Calculator</h1>
+<p class="subtitle">Your true break-even price including fees and multiple entries.</p>
+<div id="be_rows">
+<div class="be-row" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px">
+<div class="form-row" style="margin:0"><label>Entry Price</label><input type="number" class="be-price" step="0.01" placeholder="100.00"></div>
+<div class="form-row" style="margin:0"><label>Shares / Units</label><input type="number" class="be-shares" placeholder="100"></div>
+</div>
+</div>
+<button type="button" onclick="addBERow()" style="background:none;border:1.5px dashed var(--gold);color:var(--gold);padding:8px;width:100%;border-radius:6px;font-family:Plus Jakarta Sans,sans-serif;font-weight:700;cursor:pointer;margin-bottom:16px;font-size:0.88rem">+ Add Entry</button>
+<div class="form-row"><label>Commission per Entry ($)</label><input type="number" id="be_comm" step="0.01" value="0" placeholder="0"></div>
+<button class="calc-btn" onclick="calcBE()">Calculate Break-Even</button>
+<div class="result-box" id="result">
+<div class="result-label">Break-Even Price</div>
+<div class="result-main" id="be_main">—</div>
+<div class="result-grid">
+<div class="result-item"><div class="val" id="be_total_cost">—</div><div class="lbl">Total Cost Basis</div></div>
+<div class="result-item"><div class="val" id="be_total_shares">—</div><div class="lbl">Total Shares</div></div>
+</div></div>
+<script>
+function addBERow(){
+var d=document.createElement('div');
+d.className='be-row';d.style.cssText='display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px';
+d.innerHTML='<div class="form-row" style="margin:0"><label>Entry Price</label><input type="number" class="be-price" step="0.01" placeholder="95.00"></div><div class="form-row" style="margin:0"><label>Shares</label><input type="number" class="be-shares" placeholder="50"></div>';
+document.getElementById('be_rows').appendChild(d);
+}
+function calcBE(){
+var rows=document.querySelectorAll('.be-row');
+var comm=getNum('be_comm')||0;
+var totalCost=0,totalShares=0,entries=0;
+rows.forEach(function(r){
+var p=parseFloat(r.querySelector('.be-price').value);
+var s=parseFloat(r.querySelector('.be-shares').value);
+if(!isNaN(p)&&!isNaN(s)&&s>0){totalCost+=p*s+comm;totalShares+=s;entries++;}
+});
+if(totalShares===0)return alert('Please enter at least one entry.');
+var be=totalCost/totalShares;
+document.getElementById('be_main').textContent='$'+be.toFixed(4);
+document.getElementById('be_total_cost').textContent='$'+totalCost.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+document.getElementById('be_total_shares').textContent=totalShares.toLocaleString()+' shares';
+showResult('result');
+}
+</script></div>
+<div class="info-box" style="margin-top:20px"><h2>Cost Basis & Break-Even</h2><p>Your break-even price is your total cost (including commissions) divided by total shares. When adding to a losing position (averaging down), your break-even moves lower — but so does your total risk. Always calculate the new break-even before adding to any position.</p><p>Know your break-even before you take the trade. This avoids the common mistake of closing a trade "at break-even" that is actually still a net loss after fees.</p></div>
+</div>
+<div class="sidebar">
+<div class="sidebar-card"><h3>Related Tools</h3><ul class="sidebar-links"><li><a href="profit-loss.html"><span class="dot"></span>Profit/Loss</a></li><li><a href="break-even.html"><span class="dot"></span>Break-Even</a></li><li><a href="average-down.html"><span class="dot"></span>Average Down</a></li><li><a href="trading-fees.html"><span class="dot"></span>Trading Fees</a></li><li><a href="pip-value.html"><span class="dot"></span>Pip Value</a></li><li><a href="futures-value.html"><span class="dot"></span>Futures Value</a></li></ul></div>
+<div class="sidebar-card" style="background:var(--gold-faint);border-color:var(--gold-pale)">
+<h3 style="color:var(--gold)">◆ Note</h3>
+<p style="font-size:0.85rem;color:var(--dark3);line-height:1.55">All calculations run locally in your browser. No data is sent to our servers.</p>
+</div></div>
+</div>
+<footer>
+  <div class="footer-inner">
+    <div class="footer-bottom" style="border-top:none;padding-top:0">
+      <span>© 2025 TradingCalc.com — Educational use only. Not financial advice.</span>
+      <div><a href="../privacy.html">Privacy</a>&nbsp;&nbsp;<a href="../about.html">About</a></div>
+    </div>
+  </div>
+</footer>
+<script src="../js/common.js"></script>
+</body></html>
